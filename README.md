@@ -2,7 +2,7 @@
 
 **Yi Yu**
 
-Zenodo: DOI to be added after the record is published.
+Zenodo: [doi:10.5281/zenodo.24704388](https://doi.org/10.5281/zenodo.24704388) (version 1.0; all versions: [doi:10.5281/zenodo.24704387](https://doi.org/10.5281/zenodo.24704387))
 
 Let $M^4$ be a closed minimally immersed hypersurface of the unit sphere $\Sph^5$ with constant squared norm $S$ of its second fundamental form. We prove that if $S>4$, then $S=12$ and the immersion has Cartan's isoparametric spectrum. Together with the classical cases $S=0$ and $S=4$, this gives the dimension-four case of Chern's conjecture. The proof uses a dimension-independent gap and exact certificates for the remaining values of $S$. The certificates use an integral of a divergence built from $129$ vector fields and a quadratic form on a $94$-dimensional lifted jet space. Bernstein subdivision verifies its sign by exact arithmetic. Near $S=12$, one-sided transfer identities combine a positive semidefinite endpoint form with a positive definite polynomial residual. A separate equality argument at $S=12$ fixes the spectrum. The reciprocal parameter $1/S$ includes every finite $S\geq15$ in one compact verification domain.
 
