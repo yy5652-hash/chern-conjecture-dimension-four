@@ -1,0 +1,15 @@
+{
+  "side": "L",
+  "S": [
+    "1199/100",
+    "12"
+  ],
+  "closed": [
+    true,
+    false
+  ],
+  "endpoint": "cartan4_balanced.json",
+  "exterior": "transfer6_exterior_L.json",
+  "central": "transfer6_core_L.json",
+  "bounds": "cartan6_local_bounds.json"
+}

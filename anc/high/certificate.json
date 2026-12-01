@@ -1,0 +1,11 @@
+{
+  "S": ["8/1", "71/6"],
+  "slabs": [
+    {"coefficients": "coeff_A.json", "cover": "cover_A.json"},
+    {"coefficients": "coeff_B.json", "cover": "cover_B.json"},
+    {"coefficients": "coeff_S11.json", "cover": "cover_S11.json"},
+    {"coefficients": "coeff_U.json", "cover": "cover_U.json"},
+    {"coefficients": "coeff_U.json", "cover": "cover_V.json"}
+  ],
+  "fixed_vector_obstruction": "fixed_x_limit.json"
+}

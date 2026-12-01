@@ -1,0 +1,17 @@
+intervals cover [41/10, 161/20] without gaps
+certificate  1  S in [41/10, 23/5]  degree 0  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:7/3 t3:1/0 t4:1/0 cone:1/0 trace1:1/0 -det1:1/0 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:1/0
+certificate  2  S in [9/2, 27/5]  degree 1  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:1/0 t3:1/0 t4:1/0 cone:1/0 trace1:1/0 -det1:1/0 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:1/0
+certificate  3  S in [53/10, 61/10]  degree 1  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:1/0 t3:7/3 t4:1/0 cone:1/0 trace1:1/0 -det1:3/1 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:13/4
+certificate  4  S in [61/10, 13/2]  degree 1  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:7/3 t3:27/7 t4:1/0 cone:1/0 trace1:1/0 -det1:9/3 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:3/1
+certificate  5  S in [13/2, 34/5]  degree 2  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:1/0 t3:1/0 t4:1/0 cone:1/0 trace1:1/0 -det1:1/0 trace2:1/0 -det2:1/0 trace3:1/0 -det3:15/6 trace4:1/0 -det4:19/6
+certificate  6  S in [34/5, 71/10]  degree 2  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:7/3 t3:7/3 t4:7/3 cone:1/0 trace1:1/0 -det1:1/0 trace2:1/0 -det2:1/0 trace3:1/0 -det3:7/3 trace4:1/0 -det4:15/4
+certificate  7  S in [71/10, 73/10]  degree 2  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:15/6 t3:11/4 t4:7/3 cone:1/0 trace1:1/0 -det1:7/3 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:3/1
+certificate  8  S in [73/10, 15/2]  degree 2  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:7/3 t3:11/4 t4:1/0 cone:1/0 trace1:1/0 -det1:1/0 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:7/3
+certificate  9  S in [15/2, 38/5]  degree 2  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:7/3 t3:11/4 t4:1/0 cone:1/0 trace1:1/0 -det1:9/3 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:7/3
+certificate 10  S in [38/5, 77/10]  degree 3  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:29/7 t3:9/4 t4:9/3 cone:1/0 trace1:1/0 -det1:15/6 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:7/3
+certificate 11  S in [77/10, 39/5]  degree 3  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:69/12 t3:27/7 t4:7/3 cone:1/0 trace1:7/3 -det1:39/10 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:13/5
+certificate 12  S in [389/50, 197/25]  degree 4  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:1/0 t2:23/5 t3:17/7 t4:7/3 cone:1/0 trace1:7/3 -det1:19/4 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:19/7
+certificate 13  S in [787/100, 159/20]  degree 4  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:27/7 t2:27/6 t3:9/4 t4:19/7 cone:5/2 trace1:7/3 -det1:37/7 trace2:1/0 -det2:11/4 trace3:1/0 -det3:19/7 trace4:1/0 -det4:19/6
+certificate 14  S in [397/50, 8]  degree 4  PROVED (14 of 14)  triangles/depth -nu:1/0 t1:55/10 t2:27/6 t3:13/6 t4:27/7 cone:9/3 trace1:1/0 -det1:19/4 trace2:1/0 -det2:27/7 trace3:1/0 -det3:7/3 trace4:1/0 -det4:31/7
+certificate 15  S in [799/100, 161/20]  degree 5  PROVED (14 of 14)  triangles/depth -nu:9/3 t1:7/3 t2:23/6 t3:7/3 t4:17/7 cone:9/3 trace1:7/3 -det1:21/9 trace2:1/0 -det2:1/0 trace3:1/0 -det3:1/0 trace4:1/0 -det4:23/6
+ALL 210 CONDITIONS OF 15 CERTIFICATES PROVED (exact integer arithmetic)

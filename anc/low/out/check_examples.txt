@@ -1,0 +1,32 @@
+ok   field: sqrt2, cos and sin of pi/8
+ok   Cartan: orthonormal tangent frame
+ok   Cartan: principal curvatures 1+sqrt2, sqrt2-1, 1-sqrt2, -1-sqrt2
+ok   Cartan: Codazzi (grad h symmetric)
+ok   Cartan: grad^2 h symmetric in the first three indices
+ok   Cartan: Ricci identities, index type ijij
+ok   Cartan: Ricci identities, all other index types
+ok   Cartan: trace identities for grad h
+ok   Cartan: trace identities for grad^2 h
+ok   Cartan: Simons: Lap h = (4 eps - |h|^2) h
+ok   Cartan: |grad h|^2 = |h|^2 (|h|^2 - 4 eps)
+ok   Cartan: B1
+ok   Cartan: B2
+ok   Cartan: h_iik = 0 and {t_l^2} = (0, 8+4sqrt2, 0, 8-4sqrt2) up to reversing the order
+     in the order lambda_1 > ... > lambda_4, the squares h_ijk^2 (l missing) are 8-4 sqrt2, 0+0 sqrt2, 8+4 sqrt2, 0+0 sqrt2
+ok   Cartan: S=12, f3=0, |grad h|^2=96, |grad^2 h|^2=2112, A-2B=672, 2A+B=544
+ok   Cartan: K=1 and 6-S+6K=0
+     incorrect values (4-2sqrt2, 4+2sqrt2, 4+2sqrt2, 4-2sqrt2) fail: Ricci identities, all other index types; Simons: Lap h = (4 eps - |h|^2) h; B1
+ok   exactly these three identities fail for the incorrect values; they hold for the correct ones
+ok   field Q(2cos(pi/24)): sqrt2, sqrt3 and 2cos(pi/8)
+ok   Cartan scaled to |h|=1, eps=1/12: all identities hold
+ok   Cartan, normal +1: Theta = 0 exactly for every certificate
+ok   Cartan, normal -1: Theta = 0 exactly for every certificate
+ok   Clifford S^2 x S^2, eps=1/4: all identities hold
+ok   Clifford S^2 x S^2, normal +1: Theta = 0 exactly for every certificate
+ok   Clifford S^2 x S^2, normal -1: Theta = 0 exactly for every certificate
+ok   Clifford S^1 x S^3, eps=1/4: all identities hold
+ok   Clifford S^1 x S^3, normal +1: Theta = 0 exactly for every certificate
+ok   Clifford S^1 x S^3, normal -1: Theta = 0 exactly for every certificate
+ok   no certificate is accepted on S in [39/10, 41/10]
+ok   no certificate is accepted on S in [119/10, 121/10]
+ALL EXAMPLE CHECKS PASSED

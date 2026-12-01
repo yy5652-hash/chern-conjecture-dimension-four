@@ -1,0 +1,40 @@
+radial orders of correction columns {2: 3, 1: 44, 0: 209}
+leaves 0 40 latest (Fraction(1, 16), Fraction(3, 32)) (Fraction(15, 32), Fraction(1, 2))
+leaves 0 80 latest (Fraction(3, 8), Fraction(7, 16)) (Fraction(1, 8), Fraction(3, 16))
+leaves 0 120 latest (Fraction(7, 16), Fraction(15, 32)) (Fraction(7, 16), Fraction(15, 32))
+leaves 0 160 latest (Fraction(7, 32), Fraction(1, 4)) (Fraction(1, 2), Fraction(17, 32))
+leaves 0 200 latest (Fraction(5, 16), Fraction(11, 32)) (Fraction(1, 2), Fraction(17, 32))
+leaves 0 240 latest (Fraction(3, 8), Fraction(13, 32)) (Fraction(21, 32), Fraction(11, 16))
+leaves 0 280 latest (Fraction(5, 8), Fraction(11, 16)) (Fraction(1, 16), Fraction(1, 8))
+leaves 0 320 latest (Fraction(11, 16), Fraction(23, 32)) (Fraction(13, 32), Fraction(7, 16))
+leaves 0 360 latest (Fraction(7, 8), Fraction(15, 16)) (Fraction(3, 8), Fraction(7, 16))
+leaves 0 400 latest (Fraction(19, 32), Fraction(5, 8)) (Fraction(11, 16), Fraction(23, 32))
+leaves 0 440 latest (Fraction(9, 16), Fraction(5, 8)) (Fraction(7, 8), Fraction(15, 16))
+leaves 0 480 latest (Fraction(27, 32), Fraction(7, 8)) (Fraction(11, 16), Fraction(23, 32))
+leaves 0 520 latest (Fraction(13, 16), Fraction(7, 8)) (Fraction(7, 8), Fraction(15, 16))
+EXACT sector 0 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 529 vertices 585
+leaves 1 40 latest (Fraction(3, 16), Fraction(1, 4)) (Fraction(5, 16), Fraction(3, 8))
+leaves 1 80 latest (Fraction(9, 32), Fraction(5, 16)) (Fraction(13, 32), Fraction(7, 16))
+leaves 1 120 latest (Fraction(1, 32), Fraction(1, 16)) (Fraction(19, 32), Fraction(5, 8))
+leaves 1 160 latest (Fraction(3, 16), Fraction(1, 4)) (Fraction(11, 16), Fraction(3, 4))
+leaves 1 200 latest (Fraction(11, 32), Fraction(3, 8)) (Fraction(17, 32), Fraction(9, 16))
+leaves 1 240 latest (Fraction(7, 16), Fraction(1, 2)) (Fraction(11, 16), Fraction(3, 4))
+leaves 1 280 latest (Fraction(11, 16), Fraction(3, 4)) (Fraction(1, 16), Fraction(1, 8))
+leaves 1 320 latest (Fraction(23, 32), Fraction(3, 4)) (Fraction(13, 32), Fraction(7, 16))
+leaves 1 360 latest (Fraction(27, 32), Fraction(7, 8)) (Fraction(15, 32), Fraction(1, 2))
+leaves 1 400 latest (Fraction(19, 32), Fraction(5, 8)) (Fraction(9, 16), Fraction(19, 32))
+leaves 1 440 latest (Fraction(35, 64), Fraction(9, 16)) (Fraction(53, 64), Fraction(27, 32))
+leaves 1 480 latest (Fraction(5, 8), Fraction(11, 16)) (Fraction(15, 16), Fraction(1, 1))
+leaves 1 520 latest (Fraction(51, 64), Fraction(13, 16)) (Fraction(53, 64), Fraction(27, 32))
+leaves 1 560 latest (Fraction(7, 8), Fraction(15, 16)) (Fraction(15, 16), Fraction(1, 1))
+EXACT sector 1 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 562 vertices 655
+leaves 2 40 latest (Fraction(1, 8), Fraction(3, 16)) (Fraction(15, 16), Fraction(1, 1))
+leaves 2 80 latest (Fraction(7, 8), Fraction(1, 1)) (Fraction(1, 8), Fraction(1, 4))
+leaves 2 120 latest (Fraction(15, 16), Fraction(1, 1)) (Fraction(11, 16), Fraction(3, 4))
+EXACT sector 2 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 135 vertices 163
+leaves 3 40 latest (Fraction(7, 16), Fraction(1, 2)) (Fraction(13, 16), Fraction(7, 8))
+leaves 3 80 latest (Fraction(13, 16), Fraction(7, 8)) (Fraction(15, 16), Fraction(1, 1))
+EXACT sector 3 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 88 vertices 117
+Cartan-only exact block (dimension, nullity, positive rank) [(19, 2, 17), (11, 0, 11), (11, 1, 10), (11, 0, 11), (11, 0, 11), (11, 1, 10), (11, 0, 11), (9, 0, 9)]
+The y and z derivatives of the total form vanish on both Cartan jets.
+Refined exterior: all 11 skipped triangles strictly inside half-width 2011/8388608 relative reference-triangle area 105/536870912

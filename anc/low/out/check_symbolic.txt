@@ -1,0 +1,86 @@
+ok   coordinates: trace 0, |lambda|^2 = x^2+y^2+z^2
+ok   first-order constraints for k=1
+ok   first-order constraints for k=2
+ok   first-order constraints for k=3
+ok   first-order constraints for k=4
+ok   P_ijkl: only P_ijij = -P_ijji = kappa_ij, i != j
+ok   Simons: sum_k P_ikjk = (4 eps - |h|^2) h_ij
+ok   B1: -<grad h, Lap grad h> = (|h|^2 - 11 eps)|grad h|^2 + 3(A-2B)
+ok   C_ij = sum h_ab P_iajb = |h|^2 (h^2)_ij - eps |h|^2 delta_ij - f3 h_ij
+ok   B2: the terms without grad^2 h are 3(|h|^2+eps)E1 - f3|grad h|^2 + 6 E21 - 3 E3
+ok   3|h|^2 E1 + f3|grad h|^2 = 6 E21 + 6 E3; so these terms are also (6|h|^2+3 eps)E1 - 9 E3
+ok   sum lambda_i lambda_k (lambda_i-lambda_k) kappa_ik = G - eps (8 eps |h|^2 - 2|h|^4)
+ok   U + W satisfies every Ricci identity
+ok   U + W is symmetric in the first three indices
+ok   <U,W> = 0
+ok   |W|^2 = (3/4) sum kappa_ik^2
+ok   h_iikk = U_iikk + kappa_ik/2
+ok   Theta formula, multiplier a_0 (identity in all variables)
+ok   Theta formula, multiplier a_1 (identity in all variables)
+ok   Theta formula, multiplier a_2 (identity in all variables)
+ok   Theta formula, multiplier a_3 (identity in all variables)
+ok   Theta formula, multiplier b_0 (identity in all variables)
+ok   Theta formula, multiplier b_1 (identity in all variables)
+ok   Theta formula, multiplier b_2 (identity in all variables)
+ok   Theta formula, multiplier b_3 (identity in all variables)
+ok   Theta formula, multiplier rho_0 (identity in all variables)
+ok   Theta formula, multiplier rho_1 (identity in all variables)
+ok   Theta formula, multiplier rho_2 (identity in all variables)
+ok   Theta formula, multiplier rho_3 (identity in all variables)
+ok   Theta formula, multiplier tau_0 (identity in all variables)
+ok   Theta formula, multiplier tau_1 (identity in all variables)
+ok   Theta formula, multiplier tau_2 (identity in all variables)
+ok   Theta formula, multiplier tau_3 (identity in all variables)
+ok   Theta formula, multiplier omega_0 (identity in all variables)
+ok   Theta formula, multiplier nu_0 (identity in all variables)
+ok   paper = checker 1 for a generic multiplier a_0 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier a_1 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier a_2 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier a_3 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier b_0 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier b_1 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier b_2 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier b_3 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier rho_0 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier rho_1 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier rho_2 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier rho_3 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier tau_0 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier tau_1 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier tau_2 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier tau_3 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier omega_0 (c, symmetrised s, t_l, M_d)
+ok   paper = checker 1 for a generic multiplier nu_0 (c, symmetrised s, t_l, M_d)
+ok   both checkers read 15 certificates
+ok   certificate 1: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 2: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 3: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 4: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 5: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 6: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 7: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 8: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 9: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 10: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 11: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 12: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 13: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 14: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   certificate 15: all 14 polynomials agree (checker 1, checker 2, paper)
+ok   210 polynomials compared
+ok   certificate 1 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 trace2 -det2 trace3 -det3 trace4 -det4
+ok   certificate 2 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 trace2 -det2 trace3 -det3 trace4 -det4
+ok   certificate 3 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 trace2 -det2 trace3 -det3 trace4 -det4
+ok   certificate 4 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 trace4 -det4
+ok   certificate 5 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 trace2 -det2 trace3 -det3 trace4 -det4
+ok   certificate 6 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 trace2 -det2 trace3 -det3 trace4 -det4
+ok   certificate 7 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 8 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 9 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 10 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 11 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 12 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 13 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 14 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 -det4
+ok   certificate 15 with the constant form of B1: violated at an explicit point: t1 t2 t3 t4 trace1 -det1 -det2 -det3 trace4 -det4
+ALL SYMBOLIC CHECKS PASSED

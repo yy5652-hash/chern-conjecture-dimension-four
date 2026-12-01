@@ -1,0 +1,21 @@
+Cartan-only exact block (dimension, nullity, positive rank) [(19, 2, 17), (11, 0, 11), (11, 1, 10), (11, 0, 11), (11, 0, 11), (11, 1, 10), (11, 0, 11), (9, 0, 9)]
+The y and z derivatives of the total form vanish on both Cartan jets.
+exact positive quadratic Schur pencil 0 size 21
+exact positive quadratic Schur pencil 2 size 12
+exact positive quadratic Schur pencil 5 size 12
+Local second-order condition certified. An explicit outer-cover radius requires a remainder bound.
+EXACT right kernel derivative: positive leading minors ['(108511425863367547712013794978247706668729905/443182783514354190347555858005421457408) + (108511425863367547712013794978247706668729905/664774175271531285521333787008132186112) sqrt(2)', '(12810905742676409363544800184917250509462034476878995077262042907348448713727531698864759463/113132724251633817014271351125192109081436238992881040282824106173173812653195264) + (753582690745671139032047069701014735850707910404646769250708406314614630219266570521456439/9427727020969484751189279260432675756786353249406753356902008847764484387766272) sqrt(2)', '(108511425863369808258329728987696408073667487/443182783514354190347555858005421457408) + (108511425863369808258329728987696408073667487/664774175271531285521333787008132186112) sqrt(2)', '(108511425863369808258329728987696408073667487/443182783514354190347555858005421457408) + (108511425863369808258329728987696408073667487/664774175271531285521333787008132186112) sqrt(2)']
+radial orders of correction columns {2: 3, 1: 44, 0: 209}
+EXACT sector 0 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 1047 vertices 1136
+EXACT sector 1 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 951 vertices 1044
+EXACT sector 2 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 121 vertices 161
+EXACT sector 3 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 111 vertices 142
+radial orders of correction columns {2: 3, 1: 44, 0: 209}
+endpoint local midpoint [-0.000817, 0.0, 0.065886, -2.651176, 0.294415, -0.505889, 0.294438, 0.505899, 0.06588, 2.651183]
+endpoint local radii [6.05e-06, 0.00142854, 0.00156758, 0.00518598, 0.00106859, 0.00566751, 0.00237849, 0.00384178, 0.00144932, 0.00450817]
+core residual 400
+core residual 800
+core residual 1200
+core residual 1600
+EXACT residual on core 1600 leaves; 25 central triangles
+EXACT right window on the closed Cartan square of radius 1/1024

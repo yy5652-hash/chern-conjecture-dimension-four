@@ -1,0 +1,12 @@
+{
+  "S": [
+    "15/1",
+    null
+  ],
+  "slabs": [
+    {
+      "coefficients": "coeff_3_H.json",
+      "cover": "cover_3_H.json"
+    }
+  ]
+}

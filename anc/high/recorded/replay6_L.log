@@ -1,0 +1,31 @@
+Cartan-only exact block (dimension, nullity, positive rank) [(19, 2, 17), (11, 0, 11), (11, 1, 10), (11, 0, 11), (11, 0, 11), (11, 1, 10), (11, 0, 11), (9, 0, 9)]
+The y and z derivatives of the total form vanish on both Cartan jets.
+Verified the gradient, repeated-coordinate and local normalization identities.
+reduced common G3 coefficient to 1/10000
+reduced common G3 coefficient to 1/100000
+reduced common G3 coefficient to 1/1000000
+reduced common G3 coefficient to 1/10000000
+reduced common G3 coefficient to 1/100000000
+reduced common G3 coefficient to 1/1000000000
+reduced common G3 coefficient to 1/10000000000
+EXACT exterior with additional G3 term (2944, 11) coefficient 1/10000000000
+radial orders of correction columns {2: 3, 1: 44, 0: 209}
+EXACT sector 0 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 529 vertices 585
+EXACT sector 1 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 562 vertices 655
+EXACT sector 2 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 135 vertices 163
+EXACT sector 3 radial interval (Fraction(0, 1), Fraction(1, 1)) angular interval (Fraction(0, 1), Fraction(1, 1)) leaves 88 vertices 117
+EXACT whole chamber: original global vector, GK coefficient 1, G3 coefficient 1/10000000000
+Equal coefficients for G3+GK: 1/10000000000
+radial orders of correction columns {2: 3, 1: 44, 0: 209}
+endpoint local midpoint [-0.000588, 0.0, -0.216458, -3.235714, 0.170433, -0.673164, 0.170433, 0.673164, -0.216458, 3.235714]
+endpoint local radii [1.5e-06, 0.00037886, 0.00138386, 0.00243889, 0.00145656, 0.00395446, 0.00372639, 0.00323004, 0.00165869, 0.00202335]
+exterior residual 400
+exterior residual 800
+exterior residual 1200
+exterior residual 1600
+exterior residual 2000
+exterior residual 2400
+exterior residual 2800
+EXACT residual on exterior 2962 leaves; 11 central triangles
+EXACT residual on core 220 leaves; 11 central triangles
+ALL left residual pieces certified for S in [1199/100,12)

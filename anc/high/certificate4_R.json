@@ -1,0 +1,12 @@
+{
+  "S": [
+    "1201/100",
+    "302/25"
+  ],
+  "slabs": [
+    {
+      "coefficients": "coeff_4_R.json",
+      "cover": "cover_4_R.json"
+    }
+  ]
+}

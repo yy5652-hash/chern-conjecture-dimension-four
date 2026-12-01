@@ -1,0 +1,12 @@
+{
+  "S": [
+    "302/25",
+    "303/25"
+  ],
+  "slabs": [
+    {
+      "coefficients": "coeff_K121.json",
+      "cover": "cover_K121.json"
+    }
+  ]
+}

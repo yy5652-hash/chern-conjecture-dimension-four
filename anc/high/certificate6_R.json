@@ -1,0 +1,19 @@
+{
+  "side": "R",
+  "S": [
+    "12",
+    "1201/100"
+  ],
+  "closed": [
+    false,
+    true
+  ],
+  "seed": "coeff6_right_bundle3.json",
+  "fiber": "cartan6_final_right_fiber.json",
+  "radius": "1/1024",
+  "model": "569a95d30697727910d8d6b5e7d6a13c59a928035e6e61470111750dfd3ed8ed",
+  "core": "transfer6_core_R.json",
+  "bounds": "cartan6_right_bounds.json",
+  "exterior": "right6_outer.json",
+  "central_manifest": "certificate6_R_local.json"
+}

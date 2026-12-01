@@ -1,0 +1,25 @@
+ok   12 + 7 + 9 variables
+ok   b and c are trace-free
+ok   N = |c|^2 + 3|b|^2
+ok   Q_ij = (Q_c + 2b^2)_ij, Q_4k = v_k, Q_44 = |b|^2
+ok   tr D = -v/4, tr H = -Y
+ok   all Ricci identities hold
+ok   symmetry in the first three indices
+ok   trace identities for grad^2 h
+ok   A-2B, E1, E21, E3 in terms of |c|^2, |b|^2
+ok   Xi = <M,H> + 4<Gamma,D> + 2<b^2,X+Y>
+ok   F: the terms without grad^2 h
+ok   sum_{s,t} tr(c^s c^t c^s c^t) = |c|^4/2 - |Q_c|^2
+ok   |Gamma|^2 = (<Q_c,b^2> + 2J)/3
+ok   |b^2|^2 = |b|^4/2
+ok   |Pi|^2
+ok   traces of Pi and Gamma
+ok   H0 and D0 are trace-free
+ok   orthogonal decomposition into trace-free and trace parts
+ok   F = (5/2)|H0|^2 + 4|D0|^2 + extra + G (identity in all 28 variables)
+ok   G is a quartic form (182 monomials)
+ok   529/800 and 9/25 < 4(529/800)(1223/5600)
+ok   12633/2800 = 10953/2800 + 3/5
+ok   Phi = (5457/200)|b|^2 c_123^2 + three 2x2 blocks (identity in s,d and the components of c)
+ok   block determinant = (190018197/14000)s^4 + (7253781/9800)s^2 d^2 + (4261917/14000)d^4
+ALL CHECKS FOR THEOREM 1 PASSED
