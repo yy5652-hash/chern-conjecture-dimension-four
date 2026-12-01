@@ -1,4 +1,10 @@
-# Chern's conjecture for closed minimal hypersurfaces of the five-sphere
+# Chern's Conjecture Is True in Dimension Four
+
+**Every closed minimal hypersurface of S⁵ with constant S is isoparametric.** If S > 4, then S = 12 and the hypersurface has Cartan's principal curvatures.
+
+📄 **[Read the paper (PDF)](main.pdf)** · [Zenodo PDF](https://zenodo.org/records/24704388/files/Yu_2026_Chern_conjecture_dimension_four.pdf) · every certificate and checker is in [`anc/`](anc/) and can be replayed by anyone.
+
+Paper title: *Chern's conjecture for closed minimal hypersurfaces of the five-sphere*.
 
 **Yi Yu**
 
