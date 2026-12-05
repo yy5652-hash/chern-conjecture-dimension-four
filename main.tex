@@ -1,13 +1,102 @@
+\pdfoutput=1
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{array,booktabs}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Isoparametricity of closed minimal hypersurfaces of the five-sphere with constant scalar curvature},pdfauthor={Yi Yu, New York University}}
 
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{finitethm}{Theorem}
+\renewcommand{\thefinitethm}{F}
+\newenvironment{finite}[1][]{\begin{finitethm}[#1]}{\end{finitethm}}
+\newcommand{\LeanFillStdAxioms}{\texttt{propext}, \texttt{Classical.\allowbreak choice} and \texttt{Quot.\allowbreak sound}}
+\newcommand{\LeanFillNativeCount}{$42{,}111$}
+\newcommand{\LeanFillVersion}{Lean~4.36.0 (\texttt{611c117})}
+\newcommand{\LeanFillMathlib}{\texttt{fc4f59e577fe\-b1a4956671\-bc04ac18aaaf\-8cd842}}
+\newcommand{\LeanFillArchive}{the Zenodo record \url{https://doi.org/10.5281/zenodo.24704387} (file \texttt{chern4-lean-assembly-1205.zip})}
+
+\newcommand{\LeanIntroA}{ As an independent check, Appendix~\ref{app:lean}
+records a proof in the Lean proof assistant of the statement for $S>4$ that
+ends with the Cartan spectrum; the proof in this paper does not depend on it.}
+
+\newcommand{\LeanStatusA}{\subsection{Confirmation in Lean}\label{app:lean}
+As an independent confirmation, and not as part of the argument above, the
+classification for $S>4$, up to the identification of the image, has also
+been proved in the Lean proof assistant. The check was completed on
+5~December~2026 at 12:41:59~UTC with \LeanFillVersion{} and Mathlib at commit
+\LeanFillMathlib, in a fresh process that imports only the final module. The
+import closure of $70{,}849$ modules was rebuilt on a separate virtual
+machine; its $116{,}572$ build products agree file by file, under SHA-256,
+with those of the original build.
+
+\paragraph{The formal statement.}
+The theorem \texttt{Chern4.IndiaMain.chern4\_main} assumes that $M$ is a
+nonempty, compact, Hausdorff smooth ($C^\infty$) manifold modelled on $\R^4$,
+hence without boundary, carrying its Borel $\sigma$-algebra; that
+$f:M\to\Sph^5(1)\subset\R^6$ is a smooth immersion with zero mean curvature;
+that $S=\tr A^2$ equals a constant $s$ at every point; and that $s>4$. It
+concludes that $s=12$ and that at every point the principal curvatures are,
+after a permutation, $\sqrt2+1$, $\sqrt2-1$, $1-\sqrt2$, $-1-\sqrt2$, that
+is, the Cartan spectrum $C$. These are the hypotheses of
+Theorem~\ref{thm:main} with $S>4$; the $\sigma$-algebra is the auxiliary
+structure used for integration and imposes no condition. The identification
+of the image through the theorems of M\"unzner and Takagi
+(Proposition~\ref{prop:cartan}) and the cases $S\le4$ are not part of the
+formal statement.
+
+\paragraph{Axioms.}
+The command \texttt{\#print axioms chern4\_main} lists \LeanFillNativeCount{}
+auxiliary axioms created by \texttt{native\_decide} and, besides these, only
+the three standard axioms \LeanFillStdAxioms. In particular \texttt{sorryAx}
+does not occur. Each auxiliary axiom asserts that one specific Boolean computation,
+compiled by Lean to native code and executed, returned \texttt{true}.
+Accepting these entries therefore means trusting the Lean compiler and its
+runtime, including its arbitrary-precision arithmetic, in addition to the
+Lean kernel. Table~\ref{tab:lean-axioms} groups the entries by name and by
+the part of Theorem~\ref{thm:F} they check; the finite inputs are the covers
+and witnesses of the archive described above. The thirteen model columns,
+which bind the archived polynomials to the $195$ divergence columns, share one
+entry, coming from a common replay of the column identities. The formal
+proof for $4<S\le8$ and the jet shards not listed contribute no entry; their
+finite checks are carried out by the Lean kernel itself.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{0.25\linewidth}>{\raggedright}p{0.60\linewidth}r@{}}
+\toprule
+Part of Theorem~\ref{thm:F} & Lean names (after \texttt{Chern4.}) and what they check & Entries\tabularnewline
+\midrule
+(C1); degree bound in (i) & \texttt{Jets.Poly.Generated}: $5{,}291$ shards \texttt{F*M*.checked} of the expansion of the weighted field and the ten relations $\ell_j$; $11$ degree bounds \texttt{Field00}--\texttt{Field10.degree} & $5{,}302$\tabularnewline\addlinespace[2pt]
+(i), Table~\ref{tab:hv-slabs}, $19{,}163$ prisms & \texttt{StrictFinal}: $19{,}162$ leaves \texttt{CompactM*S*P*.verified}; $2$ for the wide leaf (\texttt{WideD}); $4$ shared local and scalar formulas; $1$ shared replay of the thirteen model columns; $10$ model checks \texttt{Generated.M0S0.Model*.ok} & $19{,}179$\tabularnewline\addlinespace[2pt]
+(ii-a); endpoint inputs to (ii)--(iii) & \texttt{EndpointFinal}: $8$ left Schur blocks (\texttt{allRows}); $\theta$ contraction, ten local relations, \texttt{localNine} and five coordinate maps in \texttt{EndpointReplay} & $25$\tabularnewline\addlinespace[2pt]
+(ii-b), $3{,}544$ sector rectangles & \texttt{EndpointFinal}: single rectangles \texttt{CompactSector*}, $163$ left transfers \texttt{SectorTransferL*}, $204$ runs \texttt{SectorRun*}, $8$ frozen sector bases and their coordinates & $3{,}577$\tabularnewline\addlinespace[2pt]
+(ii-c), $2{,}944$ exterior triangles & \texttt{EndpointFinal.PackedLeaf5ExteriorN*}: \texttt{checked} and \texttt{agreement} for each triangle & $5{,}888$\tabularnewline\addlinespace[2pt]
+(iii), $8{,}239$ transfer prisms & \texttt{EndpointFinal}: \texttt{CompactLeaf5TransferN*} ($7{,}892$), \texttt{WideLeaf5TransferN*} ($84$), batches \texttt{R2WindowBatch*}, \texttt{R2WindowWitness*}, \texttt{R2CoreWideBatch*} ($159$), one window leaf, two Bernstein weight tables and two quadratic plans; together every prism occurs & $8{,}140$\tabularnewline
+\midrule
+Total & & $42{,}111$\tabularnewline
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:lean-axioms}Table~\thetable. The \texttt{native\_decide} entries of \texttt{chern4\_main}.
+\end{minipage}
+\end{center}
+
+\paragraph{Reproduction.}
+The Lean sources, the certificates in Lean form, the final build products,
+SHA-256 lists of all $116{,}572$ build products of the import closure, and the
+axiom log are archived at \LeanFillArchive; the complete set of build products
+($176.5$\,GB) is available from the author on request. Rebuilding
+requires Lean~4.36.0, Mathlib at the commit above and, on Linux, a
+memory-map limit \texttt{vm.max\_map\_count} of at least $200{,}000$; the
+check above used $1{,}048{,}576$.
+
+The proof given in this paper does not depend on this confirmation: every
+step is proved in the text, and Theorem~\ref{thm:F} is confirmed by the exact
+programs described above.}
+\newcommand{\LEANSTATUS}{\LeanStatusA}
+\newcommand{\LEANINTRO}{\LeanIntroA}
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{lemma}[proposition]{Lemma}
 \theoremstyle{definition}
@@ -25,7 +114,6 @@
 \newcommand{\cL}{\mathcal L}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\GK}{G_K}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\diver}{div}
 \DeclareMathOperator{\diag}{diag}
@@ -34,32 +122,1903 @@
 \allowdisplaybreaks
 \raggedbottom
 
-\title[Chern's conjecture in the five-sphere]{Chern's conjecture for closed minimal hypersurfaces of the five-sphere}
-\author{Yi Yu}
-\address{New York University}
-\subjclass[2020]{Primary 53C42; Secondary 53C40, 53C24, 90C22}
-\keywords{minimal hypersurface, constant scalar curvature, Chern's conjecture, isoparametric hypersurface, Cartan's hypersurface, sum-of-squares certificate, Bernstein subdivision, exact arithmetic}
+\title[Minimal hypersurfaces of the five-sphere]{Isoparametricity of closed minimal hypersurfaces of the five-sphere with constant scalar curvature}
+\author[Yi Yu]{Yi Yu, New York University}
+\date{}
+\subjclass[2020]{Primary 53C42; Secondary 53C40, 53C24}
+\keywords{minimal hypersurface, Chern conjecture, isoparametric hypersurface, integral identity, exact certificate}
 
 \begin{document}
-
 \begin{abstract}
-Let $M^4$ be a closed minimally immersed hypersurface of the unit sphere $\Sph^5$ with constant squared norm $S$ of its second fundamental form. We prove that if $S>4$, then $S=12$ and the immersion has Cartan's isoparametric spectrum. Together with the classical cases $S=0$ and $S=4$, this gives the dimension-four case of Chern's conjecture. The proof uses a dimension-independent gap and exact certificates for the remaining values of $S$. The certificates use an integral of a divergence built from $129$ vector fields and a quadratic form on a $94$-dimensional lifted jet space. Bernstein subdivision verifies its sign by exact arithmetic. Near $S=12$, one-sided transfer identities combine a positive semidefinite endpoint form with a positive definite polynomial residual. A separate equality argument at $S=12$ fixes the spectrum. The reciprocal parameter $1/S$ includes every finite $S\geq15$ in one compact verification domain.
+We classify closed minimal immersions in the unit five-sphere with constant scalar curvature. Above the second pinching bound we express a divergence as a quadratic form in the products of first-derivative coordinates and the free second-derivative coordinates. In this range a strict sign excludes every value of $|A|^2$ except $12$. At $12$ the divergence has zero integral and the estimate is strict away from the Cartan spectrum. Equality therefore forces the four principal curvatures of Cartan's homogeneous hypersurface. The same finite theorem records the endpoint and interval inequalities that exclude the range between the Clifford value and the second pinching bound.
 \end{abstract}
-
 \maketitle
+\section{Classification and proof strategy}
+Let $F:M^4\to\Sph^5(1)$ be a smooth minimal immersion of a nonempty closed manifold. Write $A$ for its shape operator and $S=\tr A^2$. Tracing the Gauss equation gives $\mathrm{Scal}=12-S$, since $\sum_{ij}h_{ii}h_{jj}=(\tr A)^2=0$. Thus constant scalar curvature is equivalent to constant $S$. Chern's conjecture asks whether the possible constant values of $S$ form a discrete set. Here each such value determines an isoparametric image up to the alternatives in the Clifford family.
 
-\input{sections/intro}
-\input{sections/literature}
-\input{sections/identities}
-\input{sections/jets}
-\input{sections/families}
-\input{sections/certify}
-\input{sections/window}
-\input{sections/cartan}
-\input{sections/reproduction}
-\input{sections/status}
+\begin{theorem}\label{thm:main}
+If $S$ is constant, then $S\in\{0,4,12\}$. For each connected component there is an ambient isometry after which the immersion is a finite covering of an equator, a minimal Clifford hypersurface, or Cartan's minimal hypersurface, respectively.
+\end{theorem}
 
-\input{sections/bib}
-\input{sections/ai}
+\paragraph{Step 1. The classical first gap.}
+Simons' identity gives $|\nabla A|^2=S(S-4)$, so $0<S<4$ is impossible.
+Proposition~\ref{prop:low} gives the classical equality argument. The case
+$S=0$ yields an equator, and at $S=4$ the parallel shape operator yields a
+minimal Clifford hypersurface \cite{Simons,CdCK,Lawson}.
 
+\paragraph{Step 2. The low range.}
+The proof uses the classical maximum principle on a polynomial in the
+principal curvatures (Proposition~\ref{prop:lowgap} and Theorem~\ref{thm:F}(0a))
+with a divergence estimate (Section~\ref{sec:lowdiv} and Theorem~\ref{thm:F}(0b)).
+These exclude $(4,32/5]$ and $[41/10,161/20]$, respectively. Their overlap
+gives the reduction to $S>8$ in Proposition~\ref{prop:low}.
+The new presentation gathers the finite checks for the author's earlier
+low-range estimates into the same theorem as the high-range checks \cite{YuGap,Yu1}.
+The bound $S>32/5$ was also obtained independently by Li, Xu, Xu and Zhao
+\cite{LXXZ}; Section~\ref{sec:comparison} records the relation.
+
+\paragraph{Step 3. Differential identities and second jets.}
+Lemma~\ref{lem:LP} uses the classical curvature commutation identities to
+reduce two contractions of $\nabla^3h$ to lower derivatives.
+The new second-jet construction in Lemma~\ref{lem:Ukernel} retains the free
+Hessian coordinates $u$. With $T=\nabla h$, the divergence formulas then
+give quadratic forms on a lift of $(T\otimes T,u)$. The relations of
+Section~\ref{sec:jets} record constraints on this lift that hold on the immersion.
+
+\paragraph{Step 4. One global divergence for each $S$.}
+The new construction combines the fields of Proposition~\ref{prop:columns}
+with coefficients chosen for the given $S$ and fixed across the immersion.
+The classical divergence theorem then gives zero integral in \eqref{eq:zero}.
+The criterion of Proposition~\ref{prop:forcing} allows the local Gram
+representatives to vary with the spectrum. The pointwise relations vanish
+on geometric jets, so the resulting sign is that of the same global integrand.
+
+\paragraph{Step 5. Strict positivity and the Cartan fibre.}
+The new positivity argument uses Theorem~\ref{thm:F}(i) and
+Lemma~\ref{lem:bern} to certify positive definiteness on the whole chamber
+in the ordinary intervals. Proposition~\ref{prop:forcing} excludes those
+values of $S$ because a strict sign contradicts the zero integral. At $S=12$
+the Cartan lift lies in the kernel. The Schur analysis in Lemma~\ref{lem:schur}
+and the checks in Theorem~\ref{thm:F}(ii) give strictness away from the
+Cartan spectrum. Lemma~\ref{lem:transfer} and Theorem~\ref{thm:F}(iii) give
+strictness on the adjacent one-sided intervals, using a positive residual
+to transfer the endpoint estimate where needed.
+
+\paragraph{Step 6. Equality and identification.}
+In the new equality argument, Proposition~\ref{prop:forcing} forces the
+Cartan spectrum everywhere from the zero integral and the strict estimate
+away from that spectrum. Proposition~\ref{prop:cartan} applies the classical
+theorems of M\"unzner and Takagi to identify the image and prove the covering
+assertion \cite{Muenzner1,Takagi}.
+
+The computer enters only in Theorem~\ref{thm:F}, documented in
+Appendix~\ref{app:cert}. That theorem includes the symbolic expansion of
+the 195 divergences into chart polynomials as well as the exact
+positivity tests on them; the paragraph preceding it lists each machine
+step. All other steps are proved in the text.\LEANINTRO{}
+
+\section{The first gaps and the remaining cases}\label{sec:low}
+
+\begin{proposition}\label{prop:low}
+Let $M^4$ be nonempty, closed and minimally immersed in the unit sphere $\Sph^5$, with
+$S=|A|^2$ constant. Then either $S=0$, $S=4$, or $S>8$.
+In the first two cases the images of the connected components are respectively
+equators and minimal Clifford hypersurfaces.
+\end{proposition}
+\begin{proof}
+We may work on a connected component and, for calculations with $A$, on its
+unit normal cover. Simons' identity gives
+$0=\frac12\Delta S=|\nabla A|^2+S(4-S)$ by Lemma~\ref{lem:basic} in the unit sphere (Simons~\cite{Simons}).
+As $S\ge0$, this rules out $0<S<4$. At $S=0$ the second fundamental
+form vanishes. The normal line is then constant in the ambient Euclidean
+space, so the image is open in an equator and is closed there by compactness.
+At $S=4$ we have $\nabla A=0$, the classical equality case of
+\cite{CdCK,Lawson}. On a connected component of its unit normal cover,
+the eigenvalues are constant and the eigenspaces are parallel.
+For unit eigenvectors $X,Y$ with different eigenvalues $\lambda,\mu$,
+$R(X,Y)Y$ lies in the $\mu$-eigenspace, so the mixed sectional curvature
+vanishes. Gauss gives $1+\lambda\mu=0$. There are at least two
+eigenvalues by minimality and $S>0$, and this product rule allows only two.
+If $p$ is the multiplicity of $\lambda$, then
+$p\lambda+(4-p)\mu=0$, so $\mu^2=p/(4-p)$.
+
+Let $\xi$ be the spherical unit normal. The ambient Euclidean subbundle
+$E_\lambda\oplus\R(\mu F+\xi)$ is a fixed $(p+1)$-plane. Indeed
+$D_X(\mu F+\xi)=(\mu I-A)X\in E_\lambda$ for every tangent $X$.
+For a section $Y$ of $E_\lambda$, the tangential component
+$\nabla_XY$ belongs to $E_\lambda$, and the component of $D_XY$ normal to $M$ is
+$\langle X,Y\rangle(\lambda\xi-F)
+=\lambda\langle X,Y\rangle(\mu F+\xi)$.
+Its orthogonal complement is the analogous plane for $\mu$.
+The projection of $F$ on the first plane has length
+$|\mu|/\sqrt{1+\mu^2}=\sqrt{p/4}$, and the complementary projection
+has length $\sqrt{(4-p)/4}$. Thus the image lies in the product of the
+two spheres with these radii. It fills the product by equal dimensions
+and compactness. Each connected component of the normal cover projects
+onto the original component, so this is also the image of the immersion
+there. Both the equator and Clifford cases give proper local
+diffeomorphisms onto their images and hence finite coverings.
+
+For $S>4$, Proposition~\ref{prop:lowgap} and the integral calculation
+in Section~\ref{sec:lowdiv} exclude $(4,32/5]$ and $[41/10,161/20]$,
+respectively, by Theorem~\ref{thm:F}(0a) and (0b). Since
+$41/10<32/5<8<161/20$, they give in fact $S>161/20$.
+Zhang's independently proved second pinching theorem gives the
+cross-check $S>8$ \cite[Theorem~1.2]{Zhang}.
+\end{proof}
+
+\section{The differential identities}\label{sec:identities}
+
+On the compact double cover of choices of unit normal, let $h$ be the second fundamental form and $A$ its metric endomorphism. We use the metric of a sphere of sectional curvature $b$, and put $\sigma=|h|^2$. The unit sphere has $b=1$ and $\sigma=S$. We use $\Delta=\operatorname{tr}\nabla^2$ for the Laplacian. All sums are over ordered orthonormal indices from $1$ to $4$. Set $T_{ijk}=h_{ij;k}$ and $V_{ijkl}=h_{ij;kl}$, with the last derivative written last. Computations take place in a frame geodesic at the point. Its value there may be chosen to diagonalize $A$, even at a multiple eigenvalue.
+
+Write $R_{ijij}$ for sectional curvature when $i\ne j$. The Gauss and Codazzi equations for a hypersurface give
+\begin{equation}\label{eq:gauss}
+ R_{ijkl}=b(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})
+                +h_{ik}h_{jl}-h_{il}h_{jk},\qquad T_{ijk}=T_{ikj}.
+\end{equation}
+Thus $T$ and the first three slots of $V$ are symmetric. Write $\mathcal R_{kl}F$ for the sum over the covariant slots of $F$ which replaces the index $a$ of one slot by $q$ and multiplies by $R_{qakl}$, summed over $q$. The Ricci commutation rule in this convention is $F_{;kl}-F_{;lk}=\mathcal R_{kl}F$. In particular
+\begin{align}
+ C_{ijkl}:=V_{ijkl}-V_{ijlk}
+ &=\sum_q(h_{qj}R_{qikl}+h_{iq}R_{qjkl}),\label{eq:C}\\
+ C_{ijij}=-C_{ijji}
+ &=(\lambda_i-\lambda_j)(b+\lambda_i\lambda_j)=:\kappa_{ij}\quad(i\ne j).\label{eq:kappa}
+\end{align}
+In a principal frame this is $C_{ijkl}=(\lambda_i-\lambda_j)(b+\lambda_i\lambda_j)(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})$. For use in the third-derivative contractions, the product rule gives
+\begin{align*}
+ R_{ijkl;m}&=T_{ikm}h_{jl}+h_{ik}T_{jlm}-T_{ilm}h_{jk}-h_{il}T_{jkm},\\
+ C_{ijkl;m}&=\sum_q(T_{qjm}R_{qikl}+T_{iqm}R_{qjkl}
+                    +h_{qj}R_{qikl;m}+h_{iq}R_{qjkl;m}).
+\end{align*}
+These formulas are tensorial, including at a repeated eigenvalue.
+
+\begin{lemma}\label{lem:basic}
+Put $Q_{kl}=\sum_{ij}T_{ijk}T_{ijl}$ and $N=\tr Q$. Minimality and constancy of $\sigma$ imply
+\begin{align}
+ \sum_iT_{iik}=0,\quad &\sum_{ij}h_{ij}T_{ijk}=0,\label{eq:K1}\\
+ \sum_iV_{iikl}=0,\quad &\sum_{ij}h_{ij}V_{ijkl}=-Q_{kl},\label{eq:K2}\\
+ \sum_k V_{ijkk}=(4b-\sigma)h_{ij},\quad
+ &N=\sigma(\sigma-4b),\quad\sum_{ijk}T_{ijk}V_{ijkl}=0.\label{eq:simons}
+\end{align}
+\end{lemma}
+\begin{proof}
+Differentiate $\tr A=0$ and $\tr A^2=\sigma$ once and twice for \eqref{eq:K1} and \eqref{eq:K2}. Codazzi followed by \eqref{eq:C} gives
+$\sum_kV_{ijkk}=\sum_k(V_{kkij}+C_{ikjk})$. The first sum vanishes. In a principal frame the second is diagonal with $i$th entry $\sum_k(\lambda_i-\lambda_k)(b+\lambda_i\lambda_k)=(4b-\sigma)\lambda_i$. Taking the inner product with $h$ in $0=\tfrac12\Delta\sigma=N+\langle h,\Delta h\rangle$ gives the value of $N$. Differentiating this constant gives the last equality.
+\end{proof}
+
+\begin{lemma}\label{lem:LP}
+The two third derivatives required below have the following expressions in $h,T,V$. Set $L_{ijk}=\sum_l h_{ij;kll}$ and $P_{ijk}=\sum_{ab}h_{ab}h_{ij;kab}$. Then
+\begin{align}
+ L_{ijk}&=(4b-\sigma)T_{ijk}
+       +\sum_l\left(C_{ijkl;l}+(\mathcal R_{kl}T)_{ijl}\right),\label{eq:L}\\
+ P_{ijk}&=\sum_{ab}h_{ab}\left(C_{ijka;b}+(\mathcal R_{kb}T)_{aij}+C_{aijb;k}\right)\notag\\
+ &\hspace{1em}-\sum_{ab}\left(T_{abi}V_{abjk}+T_{abj}V_{abik}+T_{abk}V_{abij}\right).\label{eq:P}
+\end{align}
+The pointwise identities used to eliminate the resulting contractions are
+\begin{align}
+ 0&=|V|^2+\langle T,L\rangle,\tag{B1}\label{eq:B1}\\
+ 0&=\sum_{ijklm}h_{lm}V_{ijkl}V_{ijkm}+\langle T,P\rangle.\tag{B2}\label{eq:B2}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $L$, subtract $h_{ij;lkl}$ from $h_{ij;kll}$ using \eqref{eq:C} differentiated in $l$. Commute the last two derivatives on $T_{ijl}$ and apply \eqref{eq:simons} differentiated in $k$. For $P$ the corresponding unsummed difference is
+\[
+ h_{ij;kab}-h_{ab;ijk}=C_{ijka;b}+(\mathcal R_{kb}T)_{aij}+C_{aijb;k}.
+\]
+Indeed, using the symmetry in the first three slots, the successive terms after the three interchanges are $h_{ai;jkb}$, $h_{ai;jbk}$ and $h_{ai;bjk}=h_{ab;ijk}$; the interchanges contribute $C_{ijka;b}$, $(\mathcal R_{kb}T)_{aij}$ and $C_{aijb;k}$ in turn. To evaluate $\sum h_{ab}h_{ab;ijk}$, differentiate $\sum h_{ab}T_{abi}=0$ first in $j$, then in $k$. The product rule gives the three negative terms in \eqref{eq:P}. Finally differentiate $\sum T_{ijk}V_{ijkl}=0$ in $m$. Taking its trace in $(l,m)$ gives \eqref{eq:B1}, and contracting with $h_{lm}$ gives \eqref{eq:B2}.
+\end{proof}
+
+The cubic and quartic invariants are $f_3=\tr A^3$ and $K=\det A$. Newton's identities for $\tr A=0$ give $K=\sigma^2/8-\tr A^4/4$. With $T_k=(T_{ijk})_{ij}$ and $V_{kl}=(V_{ijkl})_{ij}$, differentiation under the trace gives
+\begin{align}
+ f_{3;k}&=3\tr(A^2T_k), & K_{;k}&=-\tr(A^3T_k),\label{eq:grad}\\
+ f_{3;kl}&=3\tr(A^2V_{kl})+3\tr((AT_l+T_lA)T_k),\notag\\
+ K_{;kl}&=-\tr(A^3V_{kl})-\tr((A^2T_l+AT_lA+T_lA^2)T_k).\label{eq:hess}
+\end{align}
+These formulas follow from $\nabla_l(A^j)=\sum_{a=0}^{j-1}A^a T_l A^{j-1-a}$; each derivative is taken on the tensor before the frame is diagonalized.
+
+\paragraph{Symbols with several roles.}
+Table~\ref{tab:symbols} fixes the global meaning of six letters that
+also occur elsewhere. A renamed symbol is used only with its new name.
+The other local uses are confined to the places listed, where the global
+meaning does not occur or is distinguished by a subscript.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright}p{0.06\linewidth}>{\raggedright}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+ & Global meaning & Renamed local symbols; other local uses\\
+\midrule
+$b$ & ambient sectional curvature (Section~\ref{sec:identities}); $b=\eps$ in Section~\ref{sec:lowdiv}, $b=\eps s$ in the chart of Section~\ref{sec:jets} &
+ renamed: $\beta_q=\beta-q\chi/2$ (Section~\ref{sec:lowgap}, Theorem~\ref{thm:F}(0a)); contraction vector $(\vartheta,z_0)$ (Section~\ref{sec:lowgap}); root barycentrics $(a',b',c')$ (Section~\ref{sec:certify}).
+ Local: $b_1$ (Section~\ref{sec:lowgap}); $b_p$ (Section~\ref{sec:lowdiv}); block index $b$ (Section~\ref{sec:certify}, Appendix~\ref{app:cert}); radii $b_i$ (Theorem~\ref{thm:F}(iii), Section~\ref{sec:cartan}); error bound $b$ and $b=1+\sqrt2$ (Appendix~\ref{app:cert}); coefficient $b$ in $a+br+dr^2$ (Section~\ref{sec:window})\\
+$Q$ & $Q_{kl}=\sum_{ij}T_{ijk}T_{ijl}$ (Lemma~\ref{lem:basic}) &
+ renamed: $Q_\phi=(v+4W)/6$ (Section~\ref{sec:lowgap}, Appendix~\ref{app:gapboxes}), beside the local $Q_c,Q_x$; integer scale $\Omega=2^{22}$ or $2^{40}$ (Appendix~\ref{app:cert})\\
+$H$ & penalty \eqref{eq:ch} &
+ renamed: the term $\Xi$ of \eqref{eq:gapmaster}; the $4\times3$ matrix $\Lambda$ (Section~\ref{sec:lowdiv}, Theorem~\ref{thm:F}(0b)).
+ Local: $H_1,H_2,H_3$ (Section~\ref{sec:jets}); $H_*$ and the argument of $E(D,H)$ (Section~\ref{sec:lowgap}); $H_3=f_3/12$ (Section~\ref{sec:comparison})\\
+$\tau$ & cubic coordinates $(t_1,\ldots,w_{42})$ (Sections~\ref{sec:jets}--\ref{sec:certify}) &
+ renamed: $\tau_n=1/n$ (Section~\ref{sec:lowgap}, Theorem~\ref{thm:F}(0a), Appendix~\ref{app:gapboxes}); polynomials $\theta_p$, $\theta(t)$ and weight sums $\varsigma_l$ (Section~\ref{sec:lowdiv}, Theorem~\ref{thm:F}(0b))\\
+$\rho$ & $\rho=s^2(1-4\eps)$ (Section~\ref{sec:jets}) &
+ renamed: $\psi=X+2(k-1)p-4Xf/D$ (Section~\ref{sec:lowgap}); polynomials $r_p$, $r(t)$ (Section~\ref{sec:lowdiv}, Theorem~\ref{thm:F}(0b))\\
+$P$ & $P_{ijk}$ (Lemma~\ref{lem:LP}); the polynomials $P_x$, $P_0$ (Sections~\ref{sec:window}--\ref{sec:certify}) &
+ renamed: $|U|^2$ is written out in \eqref{eq:gapP}, \eqref{eq:gapPM}; powers $\Pi_a=A^a$ (Proposition~\ref{prop:columns}).
+ Local: a generic polynomial $P$ (Section~\ref{sec:lowdiv}, Theorem~\ref{thm:F}(0b), the argument of $\mathcal M(P,k)$ in Section~\ref{sec:certify}); triples $P=(p,q,r)$ (Appendix~\ref{app:cert})\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:symbols}Table~\thetable. Global meanings and renamed local symbols.
+\end{minipage}
+\end{center}
+
+\section{Two low-range estimates}
+\subsection{A maximum principle bound up to 32/5}\label{sec:lowgap}
+Symbols introduced in this subsection are local to it; Table~\ref{tab:symbols} lists the few that would otherwise clash.
+\begin{proposition}\label{prop:lowgap}
+On a closed minimal hypersurface in the unit five-sphere, constant $S>4$ implies $S>32/5$.
+\end{proposition}
+\begin{proof}
+We specialize the maximum argument of \cite[Theorem~1]{YuGap} to a closed immersion. First keep the ambient curvature $b$ general. Write $A_2=\sum\lambda_i^2 T_{ijk}^2$, $B_2=\sum\lambda_i\lambda_j T_{ijk}^2$, $C_1=\sum\lambda_i T_{ijk}^2$, $D_l=\sum_i\lambda_i^2T_{iil}$, and $N=|T|^2$. In \eqref{eq:L}, after contraction with $T$, the four undifferentiated curvature terms on the first two tensor slots are equal by symmetry. Each is
+\[
+ \sum T_{ijk}T_{sjl}R_{sikl}=bN+B_2-
+ \sum_j\left[b\left(\sum_i T_{iij}\right)^2+
+ \left(\sum_i\lambda_i T_{iij}\right)^2\right]=bN+B_2.
+\]
+The third slot gives $3bN-A_2$, since $\sum_lR_{slkl}=(3b-\lambda_k^2)\delta_{sk}$. In the derivative of $R$, Codazzi and the zero trace give $\sum_lR_{sikl;l}=(\lambda_i-\lambda_s)T_{sik}$. The two terms involving this derivative contribute $2\sum\lambda_j(\lambda_i-\lambda_j)T_{ijk}^2=2(B_2-A_2)$. Inserting these contractions and $(4b-\sigma)N$ into \eqref{eq:B1} gives
+\begin{equation}\label{eq:low-PT}
+ |V|^2=(\sigma-11b)N+3(A_2-2B_2).
+\end{equation}
+
+Now take $b=1$, $\sigma=S$, $n=4$, $\tau_n=1/n$, and $t=1-n/S>0$. Choose a maximum of the normal-invariant function $S f_4/4-k f_3^2/6$, where $k=7/5$, $f_j=\tr A^j$. Orient the normal there so a largest absolute principal curvature is positive. Introduce
+\[
+ x_i=\lambda_i/\sqrt S,\qquad y=T/(\sqrt t\,S),\qquad U=(\Sym V)/S^{3/2},
+ \qquad m_j=\sum_i x_i^j,\quad p=m_3,\quad h_4=m_4.
+\]
+Thus $\sum x_i=0$, $\sum x_i^2=|y|^2=1$ by \eqref{eq:simons}. Put
+\begin{gather*}
+ \phi_i=x_i^2-px_i-\tau_n,\quad v=|\phi|^2=h_4-p^2-\tau_n,\quad W=\sum_i x_i^2\phi_i^2,\quad Q_\phi=(v+4W)/6,\\
+ a=\sum x_i^2 y_{ijk}^2,\quad b_1=\sum x_ix_j y_{ijk}^2,\quad c=\sum x_i y_{ijk}^2,\\
+ z=a+2b_1,\quad d_l=\sum_i x_i^2 y_{iil},\quad j_1=\sum_l x_l^2 d_l^2 .
+\end{gather*}
+Here $\phi\perp\one,x$. The first three indices of $V$ are symmetric, and \eqref{eq:kappa} leaves only the patterns $iill$, $i\ne l$, where three entries of each kind differ by $\kappa_{il}=(\lambda_i-\lambda_l)(1+\lambda_i\lambda_l)$, the quantity \eqref{eq:kappa} with $b=1$. The correction $V_{iill}-(\Sym V)_{iill}$ equals $\kappa_{il}/2$. Thus $|V|^2-S^3|U|^2=3\sum_{il}\kappa_{il}^2/4$. Expanding the square and using $\sum \lambda_i=0$ gives $\sum_{il}\kappa_{il}^2/2=nS-2S^2+S f_4-f_3^2$; division by $S^3$ gives $v+t^2\tau_n$. Equation~\eqref{eq:low-PT} becomes
+\begin{equation}\label{eq:gapP}
+ |U|^2=t(2t-1)+3t(a-2b_1)-3v/2-(3t-3t^2/2)\tau_n .
+\end{equation}
+Tracing \eqref{eq:hess} gives $\Delta f_3=3(n-S)f_3+6 C_1$ and $\Delta f_4=4(n-S)f_4+4(2A_2+B_2)$; also $\nabla_l f_3=3D_l$. The gradient and the Laplacian of the test function at the maximum therefore give, the latter after division by $t S^4$,
+\begin{equation}\label{eq:gapL}
+ \sum_i(x_i^3-kp x_i^2)y_{iil}=0,\qquad
+ L_F:=2a+b_1-2kp c-3k\sum_l d_l^2-h_4+kp^2\le0.
+\end{equation}
+Subtract the symmetrization correction from the two traces in \eqref{eq:K2} and from the final contraction in \eqref{eq:simons}. Before scaling, the three corrections at $k=l$ for the first two, and at each $l$ for the third, are
+\[
+ \tfrac12\sum_i \kappa_{il}=\tfrac12(S-n)\lambda_l,\quad
+ \tfrac12\sum_i\lambda_i \kappa_{il}=\tfrac12(S+\lambda_l f_3-S\lambda_l^2),\quad
+ \tfrac32\sum_i T_{iil}\kappa_{il}=\tfrac32\lambda_l D_l.
+\]
+The off-diagonal corrections in the first two traces vanish. In particular, for every diagonal test vector $D=(D_i)$, the normalized contractions are
+\begin{align*}
+ \sum_{il}D_l U_{iill}&=-t(x\cdot D)/2,\\
+ \sum_{il}x_iD_l U_{iill}&=\tfrac12\sum_l D_l[x_l^2-px_l-(1-t)\tau_n]-t\sum_{ijl} D_l y_{ijl}^2,\\
+ \sum_{ijk}y_{ijk}U_{ijkl}&=-3x_l d_l/2.
+\end{align*}
+For diagonal matrices identified with their diagonals, put $E(D,H)=\Sym(D\otimes H)$. Its inner products obey
+\[
+ 6\langle E(D,H),E(Z,B)\rangle=(D\cdot Z)(H\cdot B)+(D\cdot B)(H\cdot Z)+4\sum_i D_i H_i Z_i B_i.
+\]
+Placing the two indices of $D$ in the same pair gives the first two terms; the four crossed placements force all indices equal. Write $E=E(x,\phi)$, $R=E(x,\one)$, $D'=E(x,x)$, $Y=\Sym(y\otimes (x_l d_l)_l)$ and
+\[
+ Q_c=\tfrac23\sum_i x_i^3\phi_i=\tfrac23[m_5-p(h_4+\tau_n)],\qquad Q_x=(1+2h_4)/3.
+\]
+The contractions just calculated give
+\[
+\begin{array}{c|rrrr}
+ &E&R&D'&Y\\ \hline
+ U&v/2-t(a-pc-\tau_n)&-t/2&-tc&-3j_1/2\\
+ E&Q_\phi&2v/3&Q_c&j_1/2\\
+ R&& (n+4)/6&2p/3&0\\
+ D'&&&Q_x&0
+\end{array}
+\]
+The entries are obtained as follows. Since $U$ is symmetric,
+$\langle U,E(D,H)\rangle=\sum_{il}D_iH_lU_{iill}$ for diagonal $D,H$.
+The first row is therefore the second displayed contraction with
+$D=\phi,\one,x$ for the columns $E,R,D'$, and the third contraction for
+$Y$. We use $\sum_i x_i=0$, $\sum_i x_i^2=\sum y_{ijl}^2=1$, $n\tau_n=1$,
+hence $\sum_i\phi_i=\sum_i x_i\phi_i=0$, together with
+$\sum_l x_l^2y_{ijl}^2=a$ and $\sum_l x_ly_{ijl}^2=c$ (summed over
+$i,j,l$, by the symmetry of $y$). For example,
+\[
+ \langle U,R\rangle=\sum_{il}x_iU_{iill}
+ =\tfrac12\sum_l\big[x_l^2-px_l-(1-t)\tau_n\big]-t\sum_{ijl}y_{ijl}^2
+ =\tfrac t2-t=-\tfrac t2 ,
+\]
+which the first contraction with $D=x$ confirms. With $D=\phi$ the bracket
+gives $\tfrac12\sum_l\phi_l(\phi_l+t\tau_n)=v/2$ and the last sum gives
+$t\sum_{ijl}\phi_ly_{ijl}^2=t(a-pc-\tau_n)$. With $D=x$ the bracket gives
+$\tfrac12(p-p)=0$ and the last sum gives $tc$. Finally
+$\langle U,Y\rangle=\sum_l x_ld_l\sum_{ijk}y_{ijk}U_{ijkl}=-\tfrac32\sum_l x_l^2d_l^2=-3j_1/2$.
+The entries among $E,R,D'$ follow from the inner product formula above,
+with $\sum_i x_i^2\phi_i=\sum_i\phi_i(\phi_i+px_i+\tau_n)=v$ and
+$\sum_ix_i^3\phi_i=3Q_c/2$. For example
+$6\langle E,R\rangle=(x\cdot x)(\phi\cdot\one)+(x\cdot\one)(\phi\cdot x)+4\sum_ix_i^2\phi_i=4v$,
+$6\langle E,E\rangle=v+0+4W$, $6\langle R,R\rangle=n+0+4$,
+$6\langle R,D'\rangle=0+0+4p$ and $6\langle D',D'\rangle=1+1+4h_4$.
+For the last column, $\sum_i y_{iil}=\sum_i x_i y_{iil}=0$ and $\sum_i\phi_i y_{iil}=d_l$. In contracting with a symmetric product of two diagonals the singleton falls in each pair with probability $1/2$. Also $|Y|^2\le j_1$ since symmetrization is an orthogonal projection. For real $L,N_1$, set $G=Lv+N_1p$, $E_1=2LN_1Q_c+N_1^2 Q_x$. Subtract $LE+N_1D'$ from $U$ and project the remainder onto the orthogonal rows $R,Y$. Expanding the square gives
+\begin{align}
+ |U|^2\ge {}& Lv-2Lt(a-pc-\tau_n)-L^2Q_\phi-2tN_1 c-E_1\notag\\[-2pt]
+ &+\frac{6\tau_n}{1+4\tau_n}(t/2+2G/3)^2+\frac{(3+L)^2}{4}j_1 .\label{eq:gapPM}
+\end{align}
+If $j_1=0$ the last row may be omitted.
+
+Choose a distinguished index at which $x_i=m=\max_j|x_j|$, using the
+chosen normal. Put $R_0=m^2$, $u_j=m_j-m^j$ ($j\ge2$), and
+$w_0=\sqrt{\min(R_0,u_2,\sqrt{u_4})}$. The remaining indices satisfy
+$|x_i|\le w_0$, even if another index also has value $m$.
+
+The ordered weights $y_{ijk}^2$ sum to one. Partition them into
+all-distinct triples and four repeated-index groups. For a coordinate
+$X=x_l$, the $l$th group contains the permutations of $iil$. The index
+$l$ can be the distinguished index or any remaining index. The ordered
+multiplicity is $M_i=3$ for $i\ne l$ and $M_l=1$ for $lll$, so the
+group has weight $n_l=\sum_i M_i y_{iil}^2$. Set $r=X^2$ and define
+\begin{gather*}
+ f=r-pX-\tau_n,\quad D=1+2\tau_n+2r,\quad V_0=v+2f^2/D,\\
+ \omega=(1+2\tau_n)/D,\quad \psi=X+2(k-1)p-4X f/D.
+\end{gather*}
+In the norm $\|q\|_M^2=\sum_i M_i q_i^2$, three times the dual Gram
+matrix of the functionals $q\mapsto\sum_i u_iq_i$ for
+$u=\sqrt{\tau_n}\one,x,\phi$ is
+$\diag(1,1,v)+2(\sqrt{\tau_n},X,f)^{\mathsf T}(\sqrt{\tau_n},X,f)$
+because $3/M_i=1+2\delta_{il}$. For $e=(\sqrt{\tau_n},X)^{\mathsf T}$,
+the leading block is $A=I+2ee^{\mathsf T}$ with
+$A^{-1}=I-2ee^{\mathsf T}/D$. The cross column is $c_0=2fe$ and the
+last Schur complement is $V_0$. If $V_0>0$, the squared norm is bounded
+below by the dual projection formula for the contraction vector
+$(\vartheta,z_0)\in\R^2\times\R$,
+\[
+ \|q\|_M^2\ge
+ 3\left[\vartheta^{\mathsf T}A^{-1}\vartheta+
+ \frac{(z_0-c_0^{\mathsf T}A^{-1}\vartheta)^2}{V_0}\right].
+\]
+For $q_i=y_{iil}$ insert $(\vartheta,z_0)=(0,d_l)$. For
+$q_i=(2x_i+X-s)y_{iil}$ insert
+$((0,2d_l)^{\mathsf T},[X+2(k-1)p-s]d_l)$ by \eqref{eq:gapL}.
+In the latter case $\vartheta^{\mathsf T}A^{-1}\vartheta=4\omega d_l^2$ and
+$c_0^{\mathsf T}A^{-1}\vartheta=4fXd_l/D$, so the last numerator is
+$((\psi-s)d_l)^2$. The separate projections give
+\begin{equation}\label{eq:gaprow}
+ 3d_l^2\le V_0 n_l,\qquad
+ \tfrac13\sum_i M_i(2x_i+X-s)^2y_{iil}^2\ge [4\omega+(\psi-s)^2/V_0]d_l^2.
+\end{equation}
+When $V_0=0$, the nonnegative terms $v+2f^2/D$ force $v=|\phi|^2=0$,
+so $d_l=0$ and the second bound is read as zero.
+
+We sharpen $3d_l^2\le V_* n_l$ starting at $V_*=V_0$. Put
+$D_*=(kp-m)u_2-u_3$. The polynomial $H_*(s)=s(s-m)(u_2s-u_3)$
+contracts on $y_{iil}$ to $D_* d_l$ by \eqref{eq:gapL}. Over the
+remaining indices $\sum x_i^2(u_2 x_i-u_3)^2=u_2(u_2u_4-u_3^2)$
+and $|x_i-m|\le m+w_0$. Weighted Cauchy--Schwarz, using
+$3/M_i=1+2\delta_{il}$, bounds $V_*$ also by
+\[
+ \big[(m+w_0)^2u_2(u_2u_4-u_3^2)+2r(X-m)^2(u_2X-u_3)^2\big]/D_*^2\qquad(D_*\ne0).
+\]
+Next project $s^3-kp s^2$ off $\one,x$, leaving
+$g(s)=s^3-kp s^2-\tau_n(1-k)p-(h_4-kp^2)s$. Its contraction on
+$y_{iil}$ is zero. After eliminating the first two functionals,
+the scaled dual Gram matrix for $\phi,g$ and its entries are
+\begin{align*}
+ &\begin{pmatrix}V_0&C\\ C&B\end{pmatrix},\\
+ B&=m_6-2kp m_5+k^2 p^2h_4-\tau_n(1-k)^2p^2-(h_4-kp^2)^2+2g(X)^2/D,\\
+ C&=3Q_c/2-kp v+2fg(X)/D.
+\end{align*}
+Indeed the first five terms of $B$ give $|g|^2$ by subtracting the two squared projections, while $\phi\cdot g=3Q_c/2-kpv$. Every coordinate, including a row of zero mass, satisfies $C^2\le BV_0$. If $B>0$, subtracting the component in the $g$ direction gives the additional bound $V_0-C^2/B$ for $V_*$. Any of these upper bounds can be used on its own, or their minimum can be taken. This gives a valid $V_*$ when an interval enclosure prevents a division.
+
+For $0\le L\le2$, $0\le\alpha\le4+4L/3$, write
+\[
+ \beta=3+\alpha/2,\qquad \chi=6+2L-3\alpha/2\ge0,\qquad J=(3+L)^2/(4t),\qquad \ell=(\alpha k-L)p+N_1.
+\]
+Subtract the right side of \eqref{eq:gapPM} from \eqref{eq:gapP}, divide by $t$, and subtract $\alpha L_F$. Substituting $b_1=(z-a)/2$ and $h_4=v+p^2+\tau_n$ gives
+\begin{align}
+ 0&\le \Xi+\chi a+2\ell c-\beta z+\sum_l(3\alpha k-Jx_l^2)d_l^2,\label{eq:gapmaster}\\
+ \Xi&=2t-1+\alpha(1-k)p^2+\alpha v+
+ [L^2Q_\phi-(3/2+L)v+E_1]/t\notag\\[-2pt]
+ &\hspace{2em}+(\alpha-3+3t/2-2L)\tau_n-
+ \frac{6\tau_n}{t(1+4\tau_n)}(t/2+2G/3)^2 .\notag
+\end{align}
+We bound the right side per unit mass in each group. Take $w\in[0,w_0]$ such that every $x_i\ge-w$ (one may start with $w=w_0$); $e(s)=(m-s)(s+w)$ is then nonnegative on the spectrum. For a triple put $s=x_i+x_j+x_k$. Symmetry gives $c=\mathbb E s/3$, $z=\mathbb E s^2/3$ and $a=\mathbb E (x_i^2+x_j^2+x_k^2)/3$, where the expectation uses the ordered masses. Apply $X^2=(m-w)X+mw-e(X)$ to the last expression and complete the square in $s$. The distinct-group upper bound is
+\begin{equation}\label{eq:gapdistinct}
+ \Xi+\min\left\{\chi mw+\frac{(\ell+\chi(m-w)/2)^2}{3\beta},\quad
+ \frac{\chi}{3}\min(1,R_0+\sqrt{2u_4})+\frac{\ell^2}{3\beta}\right\}.
+\end{equation}
+For the second bound the three largest squared coordinates sum to at most one, and the two after the distinguished one sum to at most $\sqrt{2u_4}$ by Cauchy--Schwarz. Complete the square in $2\ell s-\beta s^2$ directly.
+
+In group $l$ use the unnormalized contributions $a_l,c_l,z_l$. Expanding $s=2x_i+X$ gives $a_l=z_l/2-Xc_l+r n_l/2$. For a fraction $q\in\{0,1,1/2\}$ of $a_l$ use this equality, and for the fraction $1-q$ use the secant, retaining $e(X)/3$ of its slack per unit mass. For $\beta_q=\beta-q\chi/2>0$ set
+\begin{align*}
+ s_q&=[\ell+\chi((1-q)(m-w)-qX)/2]/\beta_q,\\
+ C_q&=\beta_qs_q^2/3+\chi[(1-q)mw+qr/2-(1-q)e(X)/3],\qquad
+ A_q=3\alpha k-4 \beta_q\omega-Jr .
+\end{align*}
+After completing the square the remaining term is $-\beta_q\sum_i M_i(2x_i+X-s_q)^2 y_{iil}^2/3$. Apply \eqref{eq:gaprow}. If $V_0>0$ the residual coefficient of $d_l^2$ is $A_q-\beta_q(\psi-s_q)^2/V_0$. A negative coefficient contributes at most zero, and $3d_l^2\le V_*n_l$. Thus a group bound per unit mass is
+\begin{equation}\label{eq:gaprepeat}
+ \Xi+C_q+\tfrac13\big[\min\{[A_q V_0-\beta_q(\psi-s_q)^2]_+\,\gamma,\ A_qV_*\}\big]_+,
+ \qquad [s]_+=\max(0,s),
+\end{equation}
+with $V_*/V_0\le\gamma\le1$. For $V_0=0$ take $\gamma=1$, $V_*=0$; the bound still holds. The second alternative follows by dropping the last nonnegative term in the bracket of \eqref{eq:gaprow}. Zero-mass groups contribute zero without division.
+
+To pass from one endpoint to the whole interval, observe that $W\le v/2$. For $v>0$ the products $x_i\phi_i/\sqrt v$ sum to zero and have absolute sum at most one by Cauchy--Schwarz. Their positive and negative parts each have total mass at most $1/2$, so their squares sum to at most $1/2$. The case $v=0$ is immediate. Hence $Q_\phi\le v/2$. Choose only multipliers for which
+\begin{equation}\label{eq:gapmono}
+ (L^2/2-3/2-L)v+E_1\le0.
+\end{equation}
+For $N_1=0$ this follows from $0\le L\le2$. The integer triple
+$(i,f,e)$ is fixed on each leaf of F(0a), with $N_1=ep/8$ allowed to
+vary with $p$, and all three multiplier values are held fixed as $t$
+varies at a fixed spectrum. Hold $w,V_*,\gamma$ fixed there as well.
+The coefficient of $1/t$ in $\Xi$ is then nonpositive by
+\eqref{eq:gapmono}, including the negative square in $G$. The coefficient of $t$ is $2+(3\tau_n/2)(1-1/(1+4\tau_n))>0$. Further $-Jr$ is nondecreasing in $t$. The two bounds \eqref{eq:gapdistinct}, \eqref{eq:gaprepeat} are therefore nondecreasing. Theorem~\ref{thm:F}(0a) makes both strictly negative at $t=3/8$, with common multipliers for all groups. For $0<t\le3/8$ the weighted sum of their upper bounds is strictly negative, contradicting \eqref{eq:gapmaster}. Thus $1-4/S>3/8$, which gives the strict conclusion.
+\end{proof}
+
+\subsection{An integral inequality on the fifteen intervals}\label{sec:lowdiv}
+Symbols introduced in this subsection are local to it; Table~\ref{tab:symbols} lists the few that would otherwise clash.
+
+We derive the reduction underlying \cite[Theorem~4 and Proposition~7.4]{Yu1}.
+Work on the closed unit normal cover and dilate the immersion by the
+constant length factor $\sqrt S$. In the new orthonormal frames $h$ has
+eigenvalues $\lambda_i$ equal to the original eigenvalues divided by
+$\sqrt S$. Thus $\sigma=1$, $b=\eps=1/S$ and $N=|T|^2=1-4\eps$. We
+write $f=f_3=\tr A^3$ and $K=\det A$ in this metric. Equation~\eqref{eq:low-PT}
+takes the form
+\begin{equation}\label{eq:lowB1}
+ |V|^2=(1-11\eps)N+3\sum_{ijk}(\lambda_i^2-2\lambda_i\lambda_j)T_{ijk}^2 .
+\end{equation}
+The sum is evaluated in a principal frame after differentiation.
+
+For a fixed interval choose the coefficient polynomials
+$a_p,b_p,r_p,\theta_p$ ($0\le p\le3$), $\omega,\nu$ in $(f,K)$ from
+Theorem~\ref{thm:F}(0b). Write
+\[
+ (\alpha,\beta,r,\theta)(t)=\sum_{p=0}^3(a_p,b_p,r_p,\theta_p)t^p,
+ \qquad X=\alpha(A)\nabla f+\beta(A)\nabla K .
+\]
+These smooth tensorial expressions define the same field on the whole
+cover for the fixed value of $S$. Let $J$ be the left side minus the
+right side of \eqref{eq:lowB1}. Consider the function
+\begin{align*}
+ \Theta={}&\diver X +\omega(N-1+4\eps)-\nu J\\
+ &+\sum_{kl}r(A)_{kl}\Big(\sum_{ij}h_{ij}V_{ijkl}+Q_{kl}\Big)
+     +\sum_{kl}\theta(A)_{kl}\sum_iV_{iikl}.
+\end{align*}
+Equations~\eqref{eq:K2}, \eqref{eq:simons} and \eqref{eq:lowB1} make
+the added terms vanish. Hence $\int_M\Theta=0$, with $M$ here denoting
+the cover with its rescaled metric. In expanding $J$ we keep the term
+$(1-11\eps)\sum T_{ijk}^2$ as a quadratic term.
+
+We now compute $\Theta$ for arbitrary principal curvatures of this
+normalization. Use the vectors
+\[
+ v_d=(T_{iid})_{i=1}^4,\qquad u=(3\lambda_i^2)_i,\qquad
+ g=(-\lambda_i^3)_i .
+\]
+By \eqref{eq:K1} and \eqref{eq:grad}, $v_d\perp\one,\lambda$ and
+$(f_{;d},K_{;d})=(u^Tv_d,g^Tv_d)$. For any
+$P(t)=\sum_p P_pt^p$, define $P[s,t]=\sum_pP_p\sum_{j=0}^{p-1}s^jt^{p-1-j}$,
+with the inner sum empty for $p=0$. Write $P_f,P_K$ for partial
+derivatives of its coefficients. The product rule on $A^p$ gives
+$\sum_i(A^p)_{id;i}=\sum_i (t^p)[\lambda_i,\lambda_d]T_{iid}$,
+since $T_{idi}=T_{iid}$. Here $(t^p)[s,t']$ denotes the divided
+difference of the monomial. Consequently
+\begin{align*}
+ \diver X={}&\sum_k(\alpha(\lambda_k)f_{;kk}+\beta(\lambda_k)K_{;kk})\\
+ &+\sum_{di}T_{iid}\big(\alpha[\lambda_i,\lambda_d]f_{;d}
+                       +\beta[\lambda_i,\lambda_d]K_{;d}\big)\\
+ &+\sum_d\big(\alpha_f(\lambda_d) f_{;d}^2+
+    (\alpha_K+\beta_f)(\lambda_d) f_{;d}K_{;d}
+    +\beta_K(\lambda_d) K_{;d}^2\big).
+\end{align*}
+In the first sum, \eqref{eq:hess} gives
+\begin{align*}
+ f_{;kk}&=3\sum_i\lambda_i^2 V_{iikk}+6\sum_{ij}\lambda_i T_{ijk}^2,\\
+ K_{;kk}&=-\sum_i\lambda_i^3 V_{iikk}
+                  -\sum_{ij}(2\lambda_i^2+\lambda_i\lambda_j)T_{ijk}^2 .
+\end{align*}
+Indeed the two end terms of $A^2T_k+AT_kA+T_kA^2$ give equal
+contributions after exchanging $i,j$. Only the diagonal entries of
+$r(A)$ and $\theta(A)$ occur. Collecting the coefficient of $V_{iikk}$
+and that of the ordered square $T_{ijk}^2$ outside the last two
+divergence sums gives, respectively,
+\begin{align}
+ s_{ik}&=3\lambda_i^2\alpha(\lambda_k)-\lambda_i^3\beta(\lambda_k)
+                +\lambda_i r(\lambda_k)+\theta(\lambda_k),\qquad
+ \hat s_{ik}=\tfrac12(s_{ik}+s_{ki}),\notag\\
+ w_{ijk}&=\omega+\nu(1-11\eps+3\lambda_i^2-6\lambda_i\lambda_j)
+   +r(\lambda_k)+6\lambda_i\alpha(\lambda_k)
+                  -(2\lambda_i^2+\lambda_i\lambda_j)\beta(\lambda_k).
+ \label{eq:lowweights}
+\end{align}
+
+Let $U$ be the complete symmetrization of $V$. By symmetry of the
+first three slots and \eqref{eq:C}, the three permutations of $iikk$
+ending in $k$ have value $U_{iikk}+\kappa_{ik}/2$ and the other
+three have value $U_{iikk}-\kappa_{ik}/2$ for $i\ne k$.
+Every other multiset has vanishing commutator, hence $V=U$ there.
+It follows by adding the six squares for each unordered pair that
+$|V|^2=|U|^2+(3/4)\sum_{ik}\kappa_{ik}^2$, where $\kappa_{ii}=0$.
+Thus $\sum_{ik}s_{ik} V_{iikk}=\sum_{ik}\hat s_{ik} U_{iikk}
+ +(1/2)\sum_{ik}s_{ik}\kappa_{ik}$. The resulting constant term is
+\[
+ c=-(1-4\eps)\omega-\tfrac34\nu\sum_{ik}\kappa_{ik}^2
+                      +\tfrac12\sum_{ik}s_{ik}\kappa_{ik}.
+\]
+
+For each omitted index $l$, write $T_{[l]}=T_{ijk}$ for the other
+three indices, and $\varsigma_l=\sum w_{ijk}$ over their six orderings.
+The other triples have the multiset $\{i,i,d\}$, giving
+$m_{d,d}=w_{ddd}$ and $m_{d,i}=w_{iid}+w_{idi}+w_{dii}$ for $i\ne d$.
+Put $P^{(d)}=(P[\lambda_i,\lambda_d])_i$ and
+$a\odot b=(ab^T+ba^T)/2$ for column vectors. The last two divergence
+sums above are products of linear functions of $v_d$. Since
+$v^T(a\odot b)v=(a^Tv)(b^Tv)$, the coefficient matrix after
+including the repeated-index squares is
+\begin{align}
+ M_d={}&\diag(m_{d,1},\ldots,m_{d,4})
+       +\alpha_f(\lambda_d)uu^T+\beta_K(\lambda_d)gg^T\notag\\
+      &+(\alpha_K+\beta_f)(\lambda_d)u\odot g
+          +\alpha^{(d)}\odot u+\beta^{(d)}\odot g .
+ \label{eq:lowmatrix}
+\end{align}
+This partitions all terms of $\Theta$ as
+\[
+ \Theta=c+\sum_{ik}\hat s_{ik}U_{iikk}-\nu|U|^2+
+               \sum_l \varsigma_lT_{[l]}^2+\sum_d v_d^TM_dv_d .
+\]
+To eliminate $U$ suppose $\nu>0$. Each diagonal component
+$U_{iiii}$ occurs once in the norm, and $U_{iikk}$ occurs six times
+per unordered pair. Using $s t-a t^2\le s^2/(4a)$ for $a>0$ on
+the diagonal with $a=\nu$ and on each ordered off-diagonal with
+$a=3\nu$ gives
+\[
+ \Theta\le c+\frac{\sum_i\hat s_{ii}^2+\tfrac13\sum_{i\ne k}\hat s_{ik}^2}{4\nu}
+             +\sum_l \varsigma_lT_{[l]}^2+\sum_d v_d^TM_dv_d .
+\]
+The estimate includes all values of $U$, so its trace constraints
+require no division at a repeated eigenvalue.
+
+For the domain of the signs, use $q=(x,y,z)^T$ and $\lambda=\Lambda q$, where
+\[
+ \Lambda=\tfrac12\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}.
+\]
+The columns of $\Lambda$ are orthonormal and span $\one^\perp$. Thus
+$|q|=1$, $f=\sum_i(\Lambda q)_i^3=3xyz$, $K=\prod_i(\Lambda q)_i$, and
+$v_d\in \Lambda(q^\perp)$. Set $\mathcal N_d=\Lambda^TM_d\Lambda$. Choose an orthonormal
+basis of $\R^3$ with last member $q/|q|$. In this basis the trace of
+the restriction to $q^\perp$ is the total trace less the last diagonal
+entry, and its determinant is the last diagonal cofactor. The cofactor
+formula holds for singular matrices as well, since the adjugate
+transforms under orthogonal conjugation by the same conjugation
+(first for invertible matrices, then by continuity).
+The two real eigenvalues of the restriction are negative precisely
+when their sum is negative and their product is positive. The fourteen
+strict signs sufficient for the integral contradiction are consequently
+\begin{equation}\label{eq:low14}
+ \begin{gathered}
+ -\nu<0,\qquad
+ 4\nu c+\sum_i\hat s_{ii}^2+\tfrac13\sum_{i\ne k}\hat s_{ik}^2<0,
+ \qquad \varsigma_l<0\quad(1\le l\le4),\\
+ |q|^2\tr\mathcal N_d-q^T\mathcal N_dq<0,\qquad
+ -q^T\operatorname{adj}(\mathcal N_d)q<0 \quad(1\le d\le4).
+ \end{gathered}
+\end{equation}
+
+For every monomial $f^iK^j$ in the multipliers of Theorem~\ref{thm:F}(0b),
+\begin{equation}\label{eq:lowparity}
+ i\equiv\begin{cases}
+ p+1&\text{in }a_p,\theta_p,\\
+ p&\text{in }b_p,r_p,\\
+ 0&\text{in }\omega,\nu
+ \end{cases}\pmod 2 .
+\end{equation}
+Upon reversal of the normal, $f,\kappa_{ik},g$ change sign and
+$K,u$ are fixed. The evaluated $\alpha,\theta$ are odd and
+$\beta,r$ even, so $s$ is odd and $c,w,\varsigma_l$ are even.
+In \eqref{eq:lowmatrix}, $\alpha_f,\beta_K,\alpha^{(d)}$ are even,
+while $\alpha_K,\beta_f,\beta^{(d)}$ are odd and paired with $g$.
+Thus $M_d$ and all fourteen signs are invariant under this reversal.
+Permuting the four eigenvalues permutes the indexed tests. Exchanging
+entries $2,3$ or $3,4$ permutes adjacent coordinates of $q$,
+and $(12)(34)$ fixes $x$ and negates $y,z$. Together with normal
+reversal these operations give all signed permutations. It suffices
+to check $x\ge y\ge z\ge0$, including its boundary. For any $S$
+on a certified interval, Theorem~\ref{thm:F}(0b) now makes the term independent
+of $U,T$ in the upper bound strictly negative and each quadratic contribution
+nonpositive at every point. This contradicts $\int_M\Theta=0$ and
+excludes the entire closed interval.
+
+\section{Coordinates for the second jet}\label{sec:jets}
+
+For $S>4$, dilate the unit sphere by $\sqrt S$. Under a homothety of length factor $c$, the components of $\nabla^j h$ in corresponding orthonormal frames scale by $c^{-(j+1)}$. Thus principal curvatures scale by $1/\sqrt S$, so $|h|^2=1$, $b=1/S=:\eps$ and $N=1-4\eps>0$. Introduce the three vectors
+\[
+ H_1=(1,1,-1,-1),\quad H_2=(1,-1,1,-1),\quad H_3=(1,-1,-1,1).
+\]
+They are an orthogonal basis of $\one^\perp$, with $\one=(1,1,1,1)$. Permuting the four principal curvatures acts on coordinates in this basis by all coordinate permutations and all even sign changes. Indeed interchanging entries $2,3$ or $3,4$ interchanges adjacent basis vectors, and $(12)(34)$ negates $H_2,H_3$ while fixing $H_1$. A change of normal supplies simultaneous negation. Thus one can order the three coordinates as $a\ge a y\ge a z\ge0$ with $a>0$. Set
+\[
+ \Delta=\{0\le z\le y\le1\},\qquad \lambda=H_1+yH_2+zH_3,\qquad s=|\lambda|^2=4(1+y^2+z^2).
+\]
+The normalized spectrum is $\lambda/\sqrt s$. To compute at the selected point use chart values $h,T,V$ scaled from the normalized ones by $\sqrt s,s,s^{3/2}$, respectively, and $b=\eps s$. This is the constant length factor $c=1/\sqrt s$ for evaluation at that point. In particular no derivative of the chart factor is taken. Equations \eqref{eq:K1}--\eqref{eq:simons} now have $\sigma=s$, and $N=\rho:=s^2(1-4\eps)>0$ for a geometric jet.
+
+For each $d$, the vector $(T_{iid})_i$ belongs to $E=\{\one,\lambda\}^\perp$. A basis valid on the entire closed chamber is $E_1=H_2-yH_1$, $E_2=H_3-zH_1$, whose Gram determinant is $16(1+y^2+z^2)$. Write $(T_{iid})_i=w_{d1}E_1+w_{d2}E_2$. The four entries $t_l=T_{ijk}$ with $\{i,j,k,l\}=\{1,2,3,4\}$ supply the remaining components by symmetry. Order them as $\tau=(t_1,\ldots,t_4,w_{11},w_{12},\ldots,w_{41},w_{42})$.
+
+Let $U$ be the full symmetrization of $V$. Averaging over the four possible choices of the last slot and using \eqref{eq:C} gives
+\begin{equation}\label{eq:Vsplit}
+ V=U+W,\qquad W_{ijkl}=\tfrac14(C_{ijkl}+C_{ikjl}+C_{kjil}).
+\end{equation}
+For example $W_{iikk}=\kappa_{ik}/2$; its ordered permutations with last slot $i$ instead of $k$ have the opposite sign for $i\ne k$. Each unordered pair supplies six entries of magnitude $|\kappa_{ik}|/2$. All remaining index types vanish. Hence $W$ is orthogonal to every symmetric four-tensor, giving the pointwise check
+\[
+ |V|^2=|U|^2+\tfrac32\sum_{i<k}(\lambda_i-\lambda_k)^2(b+\lambda_i\lambda_k)^2 .
+\]
+Keeping $U$ retains the information lost by using only this lower bound.
+
+\begin{lemma}\label{lem:Ukernel}
+There are sixteen free second-order coordinates $u$ such that $\rho V$ is polynomial in $(y,z,\eps,\tau,u)$, of weight two when $\tau$ has weight one and $u$ weight two. The parametrization includes every geometric jet.
+\end{lemma}
+\begin{proof}
+Put $\eta=|T|^2/\rho$, which equals one on a geometric jet, and replace $W$ in \eqref{eq:Vsplit} by $\eta W$. For $k<l$, the entries $W_{iikl}$ vanish, so the vector $(U_{iikl})_i$ has dot products $0,-Q_{kl}$ with $\one,\lambda$ by \eqref{eq:K2}. A particular solution is $-Q_{kl}\lambda/s$ and the kernel is $E$. These six vectors involve disjoint sets of tensor components. For $k=l$ the unknown $D_{ik}=U_{iikk}$ is a symmetric matrix. Put $q_k=Q_{kk}$, $v_i=\lambda_i^2$, $p_3=\sum\lambda_i^3$. From \eqref{eq:kappa} its required contractions are
+\begin{align*}
+ D\one&=-\tfrac12\eta(s-4b)\lambda,\\
+ D\lambda&=-q-\tfrac12\eta(bs\one+p_3\lambda-sv).
+\end{align*}
+An explicit particular solution is
+\begin{align*}
+ D={}&-\frac{q\lambda^{\mathsf T}+\lambda q^{\mathsf T}}s
+        +\frac{(q\cdot\lambda)\lambda\lambda^{\mathsf T}}{s^2}\\
+ &+\eta\left[s\,\operatorname{diag}(\lambda)
+       -\tfrac12(\lambda v^{\mathsf T}+v\lambda^{\mathsf T})
+       -\tfrac b2(\one\lambda^{\mathsf T}+\lambda\one^{\mathsf T})\right].
+\end{align*}
+Multiplication by $\one$ and $\lambda$ gives the two displayed contractions since $q\cdot\one=|T|^2=\eta s(s-4b)$, $v\cdot\one=s$ and $v\cdot\lambda=p_3$. The kernel is the space of symmetric matrices supported on $E$, of dimension three. Finally $U_{1234}$ is unrestricted. The free components in $\rho U$ therefore have dimensions $6\cdot 2+3+1=16$. A basis is provided by $E_1,E_2$ on each pair, the symmetric products $E_i\odot E_j$ on $D$, and the unit coordinate on $U_{1234}$, with all entries extended by symmetry. Multiplication by $\rho$ clears every denominator since $\rho/s^2=1-4\eps$. For $\eta=1$ a geometric $U$ differs from this particular solution by exactly such a kernel element.
+\end{proof}
+
+In particular the reconstructed tensor is
+\[
+ V=U^0+\rho^{-1}\sum_{i=1}^{16}u_i^{\rm geom} U^{(i)}+\eta W,
+\]
+where $U^0$ assembles the particular solutions in the proof and $U^{(i)}$
+are the indicated symmetric kernel tensors. The construction is an
+enlargement of the geometric problem: only the inclusion of every
+actual jet is needed.
+
+A polynomial in $(\tau,u)$ with terms of weights $0,2,4$ is homogenized by multiplying its weight-$j$ part by $\eta^{(4-j)/2}$. This leaves its value on a geometric jet unchanged. Denominators are cleared by positive factors. Set $u^{\rm geom}=8u^{\rm cert}$ in the reconstruction of $V$ and hence in every polynomial. Write $u=u^{\rm cert}$ from here on. The resulting quartic is a quadratic form in
+\[
+ Z=\big((\tau_a\tau_b)_{a\le b},u_1,\ldots,u_{16}\big)\in\R^{78+16}.
+\]
+On a geometric jet $Z\ne0$, since its entries include all twelve squares $\tau_a^2$ and $|T|^2=\rho>0$. The ten scalar relations $\ell$ are obtained from \eqref{eq:B1}, \eqref{eq:B2} and the eight products $w_{la}\sum_{ijk}T_{ijk}V_{ijkl}$, $1\le l\le4$, $a=1,2$, by this same procedure. To fix their normalization for the archived witnesses, multiply each homogenized relation by $\rho^2$, then multiply the first relation by $s^8$ and the other nine by $s^7$. Order the eight products lexicographically by $(l,a)$. All ten vanish on every geometric jet.
+
+In the reconstruction the coefficients $u^{\rm geom}_i=8u_i$ are ordered as follows. The first three multiply $E_1 E_1^{\mathsf T}$, $(E_1 E_2^{\mathsf T}+E_2 E_1^{\mathsf T})/2$, and $E_2 E_2^{\mathsf T}$, followed by the two $E$ directions for each lexicographic pair, and then $U_{1234}$. For instance $[u_{16}^2]\ell_1=24\cdot8^2s^8$, from the 24 ordered all-distinct slots of $V$.
+
+The sign changes of individual frame vectors define eight possible characters on $Z$, indexed by even subsets of four indices. For signs $(s_i)_{i=1}^4$, $w_{da}$ acquires $s_d$ and $t_l$ acquires $\prod_{i\ne l}s_i$. Among the $u$ there are three trivial characters, two copies of each pair-character and one full-set character. For the $\tau_a\tau_b$ there are sixteen trivial characters (the symmetric squares of the four pairs of $w$'s at fixed $d$, and the four $t_l^2$), nine of each pair-character and eight full-set characters. Thus the eight block sizes are $19$, six copies of $11$, and $9$. Averaging a Gram representation over the frame signs leaves an invariant polynomial unchanged and removes all off-block entries.
+
+The count of free Gram parameters can also be checked directly. The eight symmetric blocks have
+$19\cdot20/2+6(11\cdot12/2)+9\cdot10/2=631$ entries.
+Their monomials comprise $25$ of type $u^2$ and $164$ of type $u\tau^2$,
+by pairing identical characters in the counts above. For the pure quartics, average the trace on
+$\operatorname{Sym}^4(\R^{12})$ over frame signs. With respectively $0,1,2,3,4$ negative
+frame signs, the numbers of positive coordinate signs on $\tau$ are $12,7,6,5,0$.
+For $p$ positive signs the trace is the coefficient of $x^4$ in
+$(1-x)^{-p}(1+x)^{p-12}$. The average is
+$(2\cdot1365+8\cdot35+6\cdot21)/16=196$. Every invariant monomial occurs in the
+block Gram map: each product splitting of a pure quartic has factors of the same character,
+and the other two types already pair equal characters. Thus its image has dimension
+$25+164+196=385$ and its kernel has dimension $631-385=246$.
+
+\section{Divergences and their pointwise sign}\label{sec:families}
+The integral identity is on the globally rescaled immersion with $|h|^2=1$ and ambient curvature $\eps$. We give all of its columns. For $p\le q\le r$ with $1\le p+q+r\le3$, let $\Phi^{pqr}$ be $(A^p\otimes A^q\otimes A^r)T$ averaged over the distinct permutations of $(p,q,r)$. The six triples are $(0,0,1),(0,0,2),(0,0,3),(0,1,1),(0,1,2),(1,1,1)$. Write $A^aT$ for $(A^a\otimes I\otimes I)T$ and let $g,g',g''$ range over $f_3,K$. Indices in the field formulas other than the output index are contracted as indicated.
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}c>{\raggedright}p{0.48\textwidth}>{\raggedright}p{0.30\textwidth}r@{}}
+\toprule
+ & vector field $X$ (component $l$ or $m$) & parameters & no.\tabularnewline
+\midrule
+a & $(A^a\nabla g)_l$ & $0\le a\le3$ & $8$\tabularnewline
+b & $\sum_{ijk} V_{ijkl}\Phi^{pqr}_{ijk}$ & $(p,q,r)$ & $6$\tabularnewline
+c & $\sum_lA_{ml}\sum_{ijk} V_{ijkl}\Phi^{pqr}_{ijk}$ & $(p,q,r)$ & $6$\tabularnewline
+e & $\ip T{\Phi^{pqr}}\,(A^a\nabla g)_l$ & $a\in\{0,1\}$, $(p,q,r)$ & $24$\tabularnewline
+g & $\big(A^a\,T(\cdot,A^b\nabla g,A^c\nabla g')\big)_l$ & $a,b,c\in\{0,1\}$; $b\le c$ if $g=g'$ & $20$\tabularnewline
+h & $\sum_{i,j}(A^aT)_{lij}\sum_{m,n}\big((A^b\otimes A^d\otimes A^e)T\big)_{imn}(A^cT)_{jmn}$ & $a,b,c,d,e\in\{0,1\}$, $e\le d$, $a+\dots+e\le3$ & $19$\tabularnewline
+k & $\sum_{i,j,k}(A^aT)_{lij}\big((A^b\otimes A^c\otimes1)T\big)_{ijk}(A^d\nabla g)_k$ & $a,b,c,d\in\{0,1\}$, $a+b+c+d\le2$ & $22$\tabularnewline
+q & $\ip{\nabla g'}{A^c\nabla g''}\,(A^a\nabla g)_l$ & $a,c\in\{0,1\}$, $\{g',g''\}$ unordered & $24$\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{The $129$ vector fields. Appendix~\ref{app:cert} gives the archive key for each row. All powers are nonnegative integers. In family g the pair $(g,g')$ is $(f_3,f_3)$, $(f_3,K)$ or $(K,K)$.}\label{tab:fam}
+\end{table}
+
+Rows a, b and c are a curvature gradient, a Hessian contraction and its image under $A$. Row e weights a gradient by a $T$ contraction. Rows g, h and k contract respectively one $T$ with two gradients, three copies of $T$, and two copies of $T$ with a gradient. Row q multiplies a gradient by a gradient pairing.
+
+These contractions define smooth fields without a choice of principal frame. Under normal reversal, each occurrence of $A$, $T$, $V$ or $\nabla f_3$ contributes one minus sign, and $\nabla K$ contributes none. For example the parity of $A^a\nabla f_3$ is $(-1)^{a+1}$. The even/odd counts in row order are $4/4,2/4,4/2,12/12,10/10,11/8,11/11,12/12$. Applying this rule to Table~\ref{tab:fam} gives $66$ even fields and $63$ odd fields. Use both $X$ and $12KX$ when $X$ is even, and $f_3X$ when $X$ is odd. The resulting $195$ fields $Y_j$ are normal-invariant. For fixed $x\in\R^{195}$ the divergence theorem gives
+\begin{equation}\label{eq:zero}
+ \Theta_x=\sum_j x_j\diver Y_j,\qquad \int_M\Theta_x\,dV=0 .
+\end{equation}
+One can take this integral on the unit normal cover.
+
+For a single column we record the identity before any clearing. For $Y=f_3\nabla f_3$ in a sphere of curvature $b$, trace \eqref{eq:hess} and insert \eqref{eq:simons}. This yields
+\begin{equation}\label{eq:worked}
+ 0=\int_M\left(|\nabla f_3|^2-3(\sigma-4b)f_3^2
+          +6f_3\sum_{ijk}\lambda_i T_{ijk}^2\right)dV .
+\end{equation}
+The last summand is the contraction of $A$ with two copies of $T$, so the displayed integrand is global. The first term is nonnegative and the second is nonpositive for $S>4$. This explains why individual zero integrals do not yet give a contradiction.
+
+\begin{proposition}[Divergence formulas]\label{prop:columns}
+In a frame geodesic and principal at the evaluation point, put $D_l=\nabla_{e_l}$,
+$T_l=D_l A$, $V_l=D_lT$ (three slots, whereas $V_{kl}$ in \eqref{eq:hess} has two), $\Pi_a=A^a$, $U_a^g=\Pi_a\nabla g$, and
+$T^{abc}=(\Pi_a\otimes \Pi_b\otimes \Pi_c)T$. For the unweighted fields in
+Table~\ref{tab:fam}, the following contractions give $\diver X$. Each
+$D_l$ on the right acts only on the factor immediately following it:
+\begin{align*}
+ a:\quad &\sum_l(D_lU_a^g)_l,\\
+ b:\quad &\langle L,\Phi\rangle+\sum_l\langle V_l,D_l\Phi\rangle,\\
+ c:\quad &\langle P,\Phi\rangle+\sum_l\lambda_l\langle V_l,D_l\Phi\rangle,\\
+ e:\quad &\sum_l \big(\langle V_l,\Phi\rangle+
+              \langle T,D_l\Phi\rangle\big)(U_a^g)_l+
+              \langle T,\Phi\rangle\sum_l(D_lU_a^g)_l,\\
+ g:\quad &\sum_{lmij}\big[(D_l\Pi_a)_{lm}T_{mij}v_iw_j
+          +(\Pi_a)_{lm}\{(V_l)_{mij}v_iw_j+
+          T_{mij}((D_lv)_i w_j+v_i(D_lw)_j)\}\big],\\
+ h:\quad &\sum_{lijmn}\big[(D_l\mathfrak B)_{lij}\mathfrak C_{imn}\mathfrak D_{jmn}
+        +\mathfrak B_{lij}(D_l\mathfrak C)_{imn}\mathfrak D_{jmn}+\mathfrak B_{lij}\mathfrak C_{imn}(D_l\mathfrak D)_{jmn}\big],\\
+ k:\quad &\sum_{lijk}\big[(D_l\mathfrak B)_{lij}\mathfrak E_{ijk}v'_k+
+            \mathfrak B_{lij}(D_l\mathfrak E)_{ijk}v'_k+\mathfrak B_{lij}\mathfrak E_{ijk}(D_lv')_k\big],\\
+ q:\quad &\sum_l \big[\langle D_l v'',w''\rangle+
+       \langle v'',D_lw''\rangle\big](U_a^g)_l+
+       \langle v'',w''\rangle\sum_l(D_lU_a^g)_l .
+\end{align*}
+Here $\Phi=\Phi^{pqr}$. In row g, $v=U_b^g$ and $w=U_c^{g'}$.
+In rows h and k, $\mathfrak B=T^{a00}$, $\mathfrak C=T^{bde}$, $\mathfrak D=T^{c00}$,
+$\mathfrak E=T^{bc0}$ and $v'=U_d^g$. In row q, $v''=\nabla g'$ and
+$w''=U_c^{g''}$. For each allowed scalar weight $w_0$ the integrand is
+$w_0\diver X+\langle\nabla w_0,X\rangle$.
+\end{proposition}
+\begin{proof}
+Expand $\sum_l D_l X_l$ in the field table. Metric contractions commute with
+$D_l$. For example $D_l(\mathfrak B_{lij}\mathfrak E_{ijk}v'_k)$ has the three summands
+of row k. In rows b and c, differentiating $V$ gives precisely $L$ and
+$P$ in Lemma~\ref{lem:LP}. The extra derivative of the outer $A$ in row c
+contracts to $\sum_lT_{lml}=0$. The other displayed terms are the
+product rule applied once in each slot. For explicit evaluation set
+\[
+ D_l\Pi_a=\sum_{i=0}^{a-1}\Pi_i T_l \Pi_{a-1-i},\qquad
+ D_lU_a^g=(D_l\Pi_a)\nabla g+\Pi_a(g_{;il})_i .
+\]
+In $D_lT^{abc}$ replace each of the three $\Pi$'s in turn by its
+derivative and add $(\Pi_a\otimes \Pi_b\otimes \Pi_c)V_l$.
+Averaging this formula gives $D_l\Phi$. Equations
+\eqref{eq:grad}--\eqref{eq:hess} supply the gradients and Hessians.
+Finally the derivative of $w_0=1,12K,f_3$ is respectively $0,12\nabla K,\nabla f_3$.
+This derives every weighted formula using covariant derivatives of $h$ through order two.
+\end{proof}
+
+To combine the columns in the chamber, take $W_j$ to be the dilation weight of $\diver Y_j$, giving $h,T,V$ weights $1,2,3$, $b$ weight $2$, and a derivative weight $1$. For example $W_j=8$ for \eqref{eq:worked}. An even raw divergence of weight $W$ contributes weights $W,W+4$ and an odd one contributes $W+3$. Counting factors in Table~\ref{tab:fam} with the listed scalar weights shows that every $W_j$ is even and at most $22$. For a symmetric three-index contraction such as $P$ one may evaluate
+\eqref{eq:P} on sorted triples and extend by symmetry, since
+$P_{ijk}=\sum_{ab}h_{ab}T_{ijk;ab}$. Use the sorted-triple extension also for $P$ in \eqref{eq:B2}. It agrees with the tensor on geometric jets. Let $D_j$ be the chart divergence after substitution from Lemma~\ref{lem:Ukernel}, homogenization in $(\tau,u)$, and multiplication by $\rho^2$. To see the clearing directly, the nonzero terms before homogenization are quadratic in $V$, linear in $V$ times two $T$'s, quartic in $T$, or have weight two in $(\tau,u)$. Each occurrence of $V$ or each extra factor $\eta$ costs at most one denominator $\rho$. Pure weight-zero terms, if retained, acquire $\eta^2$. It follows that these $D_j$ are polynomials. Define
+\begin{align}
+ \Theta^{\rm ch}_x&=\sum_j x_j s^{(22-W_j)/2}D_j,\notag\\
+ H&=\rho^2s^4 |T|^2\sum_k\Big(\sum_i\lambda_i^3 T_{iik}\Big)^2 .\label{eq:ch}
+\end{align}
+In $H$ all fields on the right have chart values. On a geometric jet, chart scaling multiplies $\diver Y_j$ by $s^{W_j/2}$. The dilation weight of $|T|^2|\nabla K|^2$ is $2\cdot2+2\cdot5=14$, giving $s^{(22-14)/2}=s^4$, so \eqref{eq:grad} gives the same restoring factor for the two quantities:
+\begin{equation}\label{eq:factor}
+ (\Theta^{\rm ch}_x,H)=\rho^2s^{11}(\Theta_x,|T|^2|\nabla K|^2)_{\rm normalized}.
+\end{equation}
+The factor is applied after differentiating the fields. The integral identity uses the normalized divergence $\Theta_x$.
+
+\begin{proposition}[Divergence criterion]\label{prop:forcing}
+For fixed $S>4$, suppose that at every $(y,z)\in\Delta$ there are real multipliers $\mu$ and a symmetric Gram matrix $G$ such that, identically in $(\tau,u)$,
+\begin{equation}\label{eq:gram}
+ -\Theta^{\rm ch}_x-cH-\mu\cdot\ell=Z^{\mathsf T}GZ
+\end{equation}
+for the same $x$ and $c\ge0$. If $G\succ0$ can be chosen everywhere, there is no such closed hypersurface. If $c>0$, $G\succeq0$ everywhere, and $G\succ0$ is possible everywhere except at one specified spectrum, then that spectrum is forced at every point and $K$ is constant on each component.
+\end{proposition}
+\begin{proof}
+Choose a chart at each point. Equations \eqref{eq:zero} and \eqref{eq:factor} concern scalars invariant under frame and normal changes. The ten relations vanish on a geometric jet, while $Z\ne0$. In the first case the positive clearing factor gives $-\Theta_x>0$ pointwise, contradicting \eqref{eq:zero}. In the second case write $g=|T|^2|\nabla K|^2$ in the normalized metric. Then $\Psi=-\Theta_x-cg\ge0$ and
+\[
+ 0\le\int_M\Psi=-c\int_M g\le0.
+\]
+Continuity gives $\Psi=g=0$ everywhere. Since $|T|^2=1-4/S>0$, $\nabla K=0$. Any spectrum admitting a strict representative would give $\Psi>0$, proving the assertion. Local multipliers may vary between cells because their terms vanish pointwise. The vector $x$ must remain fixed over the hypersurface for \eqref{eq:zero}; it can change between intervals of the constant $S$.
+\end{proof}
+
+\section{Strictness up to the Cartan fibre}\label{sec:window}
+
+At the Cartan spectrum $C=(1/\sqrt2,0)$, the lifted vector of the homogeneous minimal example is nonzero (see Proposition~\ref{prop:cartan} for its spectrum). Each scalar divergence $\Theta_x$ is constant on that example by homogeneity, hence zero by \eqref{eq:zero}. There $K$ is constant as well. A positive semidefinite Gram matrix in \eqref{eq:gram} must therefore have a kernel. This geometric lift motivates the central estimate. The two algebraic rows used to test its kernel are specified in Appendix~\ref{app:cert}.
+
+\subsection{Resolving the degenerate quadratic form}
+\begin{lemma}[The central and radial forms]\label{lem:schur}
+Let $G(h_0,z)$ be a symmetric matrix whose entries are real polynomials
+in two variables $(h_0,z)$, with $G(0,0)\succeq0$. In a basis consisting
+of a complementary basis followed by a basis of $\ker G(0,0)$ write
+\[
+ G=\begin{pmatrix}A&B\\B^{\mathsf T}&C_0\end{pmatrix},
+\]
+so that $B(0,0)=0$ and $C_0(0,0)=0$. Assume that $C_0$ has zero linear
+part at the origin. Write vectors as $(v,u)$ in this splitting.
+\begin{enumerate}
+\item[(a)] There are polynomial matrices $B_1,B_2,C_{11},C_{12},C_{22}$,
+given explicitly in the proof, with $B=h_0B_1+zB_2$ and
+$C_0=h_0^2C_{11}+h_0z(C_{12}+C_{12}^{\mathsf T})+z^2C_{22}$. The quadratic
+form of $G(h_0,z)$ at $(v,u)$ equals that of the enlarged matrix
+\[
+ \widehat G=
+ \begin{pmatrix} A&B_1&B_2\\ B_1^{\mathsf T}&C_{11}&C_{12}\\ B_2^{\mathsf T}&C_{12}^{\mathsf T}&C_{22}\end{pmatrix}
+ \quad\text{at}\quad (v,h_0u,zu).
+\]
+Hence
+$\widehat G(h_0,z)\succ0$ implies $G(h_0,z)\succ0$ whenever
+$(h_0,z)\ne(0,0)$.
+\item[(b)] Let $d>0$, $0\le q\le1$, $(h_0,z)=d(\pm1,q)$ or $d(\pm q,1)$,
+and $J_d=\diag(I,d^{-1}I)$ in the same splitting. The entries of the
+radially rescaled matrix $J_d^{\mathsf T}GJ_d$ are polynomials in
+$(d,q)$, and $J_d^{\mathsf T}GJ_d\succ0$ if and only if $G\succ0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the application, Theorem~\ref{thm:F}(ii), $h_0=y-1/\sqrt2$, $\eps=1/12$ is frozen and $d=\max(|h_0|,z)$; here $(h_0,z)$ are general variables. The mixed and kernel blocks vanish at the centre because the last columns of $G(0,0)$ are kernel vectors. As the first derivatives of $C_0$ also vanish, the polynomial entries admit decompositions
+\[
+ B=h_0 B_1+z B_2,\qquad C_0=h_0^2 C_{11}+h_0z(C_{12}+C_{12}^{\mathsf T})+z^2 C_{22}.
+\]
+For a vector $(v,u)$ the quadratic form of $G$ is exactly that of
+$\widehat G$ on $(v,h_0u,zu)$, by expanding both forms.
+At any $(h_0,z)\ne(0,0)$, vanishing of $(v,h_0u,zu)$ forces $v=u=0$. Thus $\widehat G\succ0$ suffices for strict positivity there. With $B_*=(B_1\ B_2)$ and $C_*=(C_{ij})$ in symmetric block notation, completion of the square gives the equivalent conditions $A\succ0$ and $C_*-B_*^{\mathsf T}A^{-1}B_*\succ0$. If these hold at the centre they persist on a neighbourhood; the finite input supplies an explicit radius. In the upper half-plane $z\ge0$, every noncentral point has $d>0$. To test an entire surrounding sector, write $(h_0,z)=d(\pm1,q)$ or $d(\pm q,1)$ with $0\le q\le1$. Congruence by $\operatorname{diag}(I,d^{-1}I)$ replaces the mixed and kernel blocks by $B/d$ and $C_0/d^2$. Their vanishing orders cancel the denominators, leaving polynomials in $d,q$ for the chosen witness. For definiteness let $B_1=(B(h_0,z)-B(0,z))/h_0$, $B_2=B(0,z)/z$.
+Write $p=C_0(h_0,z)$, $p_0=p(0,z)$ and $p_1=\partial_{h_0}p(0,z)$.
+Then
+\[
+ C_{11}=(p-p_0-h_0p_1)/h_0^2,\quad C_{22}=p_0/z^2,\quad
+ C_{12}=p_1/(2z)+J,\qquad J^{\mathsf T}=-J .
+\]
+Vanishing of the constant and linear kernel terms makes these polynomial
+divisions exact. The skew matrix $J$ cancels in the original form and
+can be chosen in the enlarged test. A strict estimate on the closed
+parameter rectangle therefore gives strictness on the punctured sector. At $d=0$ the original semidefinite matrix is used. \end{proof}
+
+\subsection{Transferring an endpoint estimate}
+On either side write $e=\eps=1/S$, $e_0=1/12$ and $r=(e-e_0)/(e_1-e_0)$ with $e_1=100/1199$ below $S=12$ or $e_1=100/1201$ above it. Write $\Theta(e)=\Theta_x^{\rm ch}(e)$, $H(e)$ as in \eqref{eq:ch} and $L_*(e)=\ell(e)$. Apply the divided difference to each cleared coefficient at fixed $(y,z,\tau,u)$ before inserting multiplier fields. Define
+\[
+ \mathcal DF=(1-r)\frac{F(e)-F(e_0)}{r}.
+\]
+As $e=e_0+r(e_1-e_0)$, this operation extends polynomially across
+$r=0$. In particular, write $F(e(r))=a+br+dr^2$ coefficientwise
+for a field of time degree at most two. Then
+$\mathcal DF=(1-r)(b+dr)$ has time degree at most two. The penalty
+$H$ also has time degree at most two through $\rho^2$ in \eqref{eq:ch}.
+Fix endpoint multipliers $\mu_0$, a constant $c>0$ and residual
+multipliers $\mu_1$, and put
+\begin{align*}
+ P_0&=-\Theta(e_0)-cH(e_0)-\mu_0\cdot L_*(e_0),\\
+ R&=-\Theta(e)-\mu_1\cdot L_*(e)-\mathcal D(\Theta+cH)-\mu_0\cdot\mathcal DL_* .
+\end{align*}
+\begin{lemma}[One-sided transfer]\label{lem:transfer}
+If $P_0$ admits a positive semidefinite Gram representative and $R$ a
+positive definite one using the same endpoint multipliers $\mu_0$, then
+$-\Theta(e)$ admits a positive definite representative modulo the ten
+relations for $0<r\le1$.
+\end{lemma}
+\begin{proof}
+Multiplying the second line by $r$ and substituting $r\mathcal DF=(1-r)(F(e)-F(e_0))$ gives the polynomial identity
+\begin{align}
+ &(1-r)P_0+rR\notag\\[-3pt]
+ &\qquad=-\Theta(e)-(1-r)cH(e)-\big((1-r)\mu_0+r\mu_1\big)\cdot L_*(e).\label{eq:transfer}
+\end{align}
+If $P_0$ has a semidefinite Gram representation and $R$ a definite one, the left side has a definite representation for $0<r\le1$. The nonnegative $H$ is a positive multiple of $\sum_{ijk,l}(T_{ijk}\sum_m\lambda_m^3T_{mml})^2$ by \eqref{eq:ch}. Each squared quantity is a linear form in $Z$, so its Gram matrix is positive semidefinite. Adding $(1-r)cH$ obtains \eqref{eq:gram} with $c=0$. A separate global vector is used on each side of $12$. Each transfer cell uses that vector for both $P_0$ and $R$.
+
+\end{proof}
+\section{The finite positivity theorem}\label{sec:certify}
+
+We specify the matrices by coefficient extraction, with cubic coordinates
+\[
+ \tau=(t_1,\ldots,t_4,w_{11},w_{12},\ldots,w_{41},w_{42}).
+\]
+The lift uses $u=u^{\rm cert}$ with the substitution of
+Section~\ref{sec:jets}. Order the reflection blocks by the integers
+$\sum_{i\in J}2^{i-1}$ for the even subsets $J$. Within a block order the
+pairs $(a,b)$ of $\tau$ indices lexicographically, followed by the eligible
+$u$'s in their given order. Write $Z_{bi}$ for this ordered lift.
+
+For an invariant quartic $P$, let $m$ run over its possible monomials.
+List the triples $s=(b,i,j)$, $i\le j$, for which $Z_{bi}Z_{bj}=m$,
+in lexicographic order, call this list $I(m)$, and write $s_0(m)$ for the first. Let $J_s$
+be supported on block $b$, with its sole diagonal entry $1$ if $i=j$,
+or its two symmetric entries $1/2$ if $i<j$. Define
+\begin{equation}\label{eq:entries}
+ \mathcal M(P,k)=\sum_m [m]P\,J_{s_0(m)}
+       +\sum_m\sum_{s\in I(m)\setminus\{s_0(m)\}}
+                 k_{m,s}(J_s-J_{s_0(m)}).
+\end{equation}
+Thus $Z^{\mathsf T}\mathcal M(P,k)Z=P$.
+Conversely, for each $m$ the coefficients of its slots must sum to $[m]P$,
+counting an off-diagonal slot twice. Subtracting the first representative
+therefore gives exactly the second sum. The 246 independent transfers span the kernel of the polynomial Gram map, denoted $\mathcal K_{\rm Gram}$. A central matrix has its own nullspace in the lift. For fixed $x,c$ put
+\[
+ P_x(e,c,\mu)=-\Theta_x^{\rm ch}(y,z,e)-cH(y,z,e)
+                          -\sum_{j=1}^{10}\mu_j\ell_j(y,z,e).
+\]
+The suppressed arguments are $(\tau,u)$. The fields table,
+Proposition~\ref{prop:columns}, Lemma~\ref{lem:Ukernel} and
+\eqref{eq:ch} define all entries of $\mathcal M(P_x,k)$ by sums and
+products. The same construction applies to the residual $R$ of
+Lemma~\ref{lem:transfer}.
+
+\paragraph{The coefficient inequality.}
+Use root barycentric coordinates $(a',b',c')$ on a reference simplex whose vertices map to $(0,0),(1,0),(1,1)$, respectively. The projective
+map and the positive clearing denominator are
+\[
+ D=a'+3b'/4+5c'/8,\qquad
+ (y,z)=\big((3b'/4+5c'/8)/D,\ (5c'/8)/D\big).
+\]
+On a triangular prism take the three-vertex affine interpolant in the
+reference triangle and the two-vertex linear interpolant in time. Write
+$\mu$ and $k$ for the resulting fields of witness values. For an ordinary
+cell form the matrix polynomial
+\begin{equation}\label{eq:Qcell}
+ Q=D^{26}\mathcal M\big(P_x(e,c,\mu),\,
+                     s^{11}(1-4e)^2 k\big).
+\end{equation}
+All factors inside $\mathcal M$ use physical $(y,z)$.
+For a residual use $R$ in place of $P_x$ and the Gram scale
+$s^{11}(1-4e_1)^2$. The variable in its interpolant is the transfer
+parameter $r$. Before witness interpolation, the divided differences
+preserve the physical spatial degree bound $26$ and have time degree
+at most two by the calculation preceding Lemma~\ref{lem:transfer}.
+An affine time multiplier raises the bound to three. The same control formula therefore
+applies to the residual. Dividing its matrix by $D^{26}>0$ recovers a
+physical Gram representative at each point. On a spatial triangle at
+fixed $e$ omit the time variable.
+These scales only multiply directions representing the zero polynomial.
+The lift $Z$ is independent of the cell variables, so changes to Gram
+parameters of individual Bernstein coefficients also represent zero.
+
+On a leaf, write $\alpha^{\rm loc}=(\alpha^{\rm loc}_0,\alpha^{\rm loc}_1,\alpha^{\rm loc}_2)=(1-\xi-\zeta,\xi,\zeta)$ for the local barycentrics and local time $0\le t\le1$.
+The root barycentrics used in $D$ are the affine combination of the three root-coordinate vertices with weights $\alpha^{\rm loc}$. Index a control by the counts $\alpha=(\alpha_0,\alpha_1,\alpha_2)$ corresponding to these three local coordinates, and by the time index $h$.
+For a matrix polynomial $Q=\sum Q_{ijk}\xi^i\zeta^j t^k$ of spatial
+degree at most $n$ and time degree at most $l$, set
+\begin{equation}\label{eq:Bcontrols}
+ [Q]_{\alpha h}=\sum_{ijk}Q_{ijk}
+ \frac{(\alpha_1)_i(\alpha_2)_j}{(n)_{i+j}}
+ \frac{(h)_k}{(l)_k},\quad
+ |\alpha|=n,\quad 0\le h\le l.
+\end{equation}
+Here $(a)_j$ is a falling factorial, $(a)_0=1$, and a numerator is zero
+when $j>a$. These are the Bernstein coefficients, as follows by taking
+factorial moments in the multinomial and binomial expansions of $1$.
+For a rectangle use the product of the two interval formulas.
+At degrees $(27,3)$ (triangle alone, $27$) the control predicate is
+\begin{equation}\label{eq:minors}
+ \forall(\alpha,h)\ \exists k_{\alpha h}\in\R^{246}\;
+ \forall(b,j):\quad \det\!\left(\big([Q]_{\alpha h}+\mathcal M(0,k_{\alpha h})\big)_b
+                     [1{:}j,1{:}j]\right)>0 .
+\end{equation}
+Here $b$ ranges over all blocks and $1\le j\le\dim b$. A single choice of $k_{\alpha h}$, possibly zero, must work for all of them because a Gram transfer can change entries in two blocks. For a sector rectangle use the retained controls and the uniform pointwise error in \eqref{eq:rad-accept}, without an extra Gram correction. We write $G\succ0$ when its quadratic form is positive
+on every nonzero real vector and $G\succeq0$ when it is nonnegative on
+every real vector. Sylvester's criterion identifies \eqref{eq:minors} with
+$\succ0$ for the adjusted coefficient.
+
+\paragraph{Domains and data.}
+A cell division bisects an edge at its midpoint, or bisects an interval,
+and retains both children for coverage of the whole parent. The two
+extension rows allow a different covered time interval at each spatial
+leaf and take the intersection of those intervals. The finite witnesses consist of subdivision trees, rational field coefficients, vertex values and algebraic centre data.
+Table~\ref{tab:hv-slabs} lists the ordinary witnesses. At a common boundary either adjacent vector serves on the entire chamber. The local multipliers may vary between cells. We put $C=(1/\sqrt2,0)$, $d=\max(|y-C_1|,z)$,
+$e_0=1/12$, $S_-=2876401/239875$ and $S_+=11536806/960625$.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\begin{tabular}{@{}lll r@{}}
+\toprule
+Range of $S$ & Data set & Vector(s) & Prisms\\
+\midrule
+$[8,71/6]$ & \texttt{certificate} & A, B, S11, U & 3387\\
+$[71/6,239/20]$ & \texttt{certificate3\_L} & 3\_L & 2329\\
+$[239/20,1199/100]$ & \texttt{certificate4\_L} & 4\_L & 1192\\
+$[1199/100,S_-]$ & \texttt{certificate5\_L} & 4\_L & 1440\\
+$[S_+,1201/100]$ & \texttt{certificate5\_R} & 4\_R & 1918\\
+$[1201/100,302/25]$ & \texttt{certificate4\_R} & 4\_R & 1839\\
+$[302/25,303/25]$ & \texttt{certificate2} & K121 & 1474\\
+$[303/25,15]$ & \texttt{certificate3\_R15} & 3\_R15 & 4855\\
+$[15,\infty)$ & \texttt{certificate3\_H} & 3\_H & 729\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:hv-slabs}Table~\thetable. Ordinary covers. The last row includes $e=0$.
+\end{minipage}
+\end{center}
+\paragraph{What the computer does.}
+Theorem~\ref{thm:F} is the only place where a computer is used. Its
+confirmation in Appendix~\ref{app:cert} consists of the following steps,
+all in exact rational or outward-rounded integer arithmetic.
+\begin{enumerate}
+\item[(C1)] \emph{Symbolic expansion.} The coefficients of $P_x$, of the
+ relations $\ell_j$ and of the residual $R$ are obtained by expanding
+ the formulas of Proposition~\ref{prop:columns}, \eqref{eq:B1} and
+ \eqref{eq:B2} after the substitution of Lemma~\ref{lem:Ukernel}, with the
+ homogenization and clearing of Sections~\ref{sec:jets}
+ and~\ref{sec:families}, for all 195 fields. Likewise the fourteen
+ polynomials of \eqref{eq:low14} are expanded from \eqref{eq:lowweights}
+ and \eqref{eq:lowmatrix}.
+\item[(C2)] \emph{Positivity tests.} The interval box tests of (0a); the
+ Bernstein signs of (0b); the Bernstein controls \eqref{eq:Bcontrols} and
+ minors \eqref{eq:minors} on every prism of (i)--(iii); the central minors,
+ Schur complements and radius test of (ii); and the sector tests
+ \eqref{eq:rad-accept}.
+\item[(C3)] \emph{Bookkeeping.} Reading the archived trees and witness
+ values, regenerating the right core triangles by the rule in
+ Appendix~\ref{app:cert}, and the integrality checks for the inherited
+ endpoint multipliers in (iii).
+\end{enumerate}
+The rest can be checked by hand: the definition of every entry by sums
+and products in \eqref{eq:entries}--\eqref{eq:Qcell}, the dimension
+counts of Section~\ref{sec:jets}, the reduction of the classification to
+these tests through Lemmas~\ref{lem:bern}, \ref{lem:schur},
+\ref{lem:transfer} and Proposition~\ref{prop:forcing}, and the covering
+arguments of Section~\ref{sec:cartan}. Spot checks of (C1) by hand are
+\eqref{eq:worked} and the coefficient $[u_{16}^2]\ell_1$ in
+Section~\ref{sec:jets}; the degree bounds in (i) are also derived from
+the tensor formulas in Appendix~\ref{app:cert}.
+
+\begin{finite}[Finite Positivity Theorem]\label{thm:F}
+The coefficients of $P_x$, of the relations $\ell_j$ and of the residual
+$R$ are obtained by expanding the formulas of
+Proposition~\ref{prop:columns}, \eqref{eq:B1} and \eqref{eq:B2} after the
+substitution of Lemma~\ref{lem:Ukernel}; this symbolic expansion (step (C1) above) is part
+of the computation confirmed in Appendix~\ref{app:cert}, and
+\eqref{eq:worked} carries out its first stage by hand for one field.
+The low-range tests in part~(0) and the coefficient tests for
+\eqref{eq:entries}--\eqref{eq:Qcell} in parts~(i)--(iii) have the following witnesses.
+
+\smallskip\noindent\textup{(0a) Maximum at the gap endpoint.} In the notation of Section~\ref{sec:lowgap}, set $t=3/8$, $k=7/5$ and $\tau_n=1/4$. Let $\mathcal T_4\ni1/4$ be the outward-rounded rational enclosure of $1/4$ used by the checker. There is a finite closed-box cover of $(m,p,h_4,\tau_n)\in[0,1]\times[-1,1]\times[0,1]\times\mathcal T_4$ by the tests in Appendix~\ref{app:gapboxes}. A leaf either excludes its spectral data by the necessary inequalities there (including the distinguished coordinate), or admits one integer triple $(i,f,e)$ from the appendix list, fixed on the whole leaf. Its multiplier functions $L=i/10$, $\alpha=f(4+4L/3)/100$, $N_1=ep/8$ satisfy \eqref{eq:gapmono}, with $N_1$ evaluated at the spectral value $p$. In the latter case the upper endpoint of \eqref{eq:gapdistinct} is strictly negative, and for the distinguished value $X=m$ and every surviving interval of $X\in[-w_0,w_0]$ the upper endpoint of \eqref{eq:gaprepeat} is strictly negative for some $q\in\{0,1,1/2\}$ with $\beta_q>0$. The intervals in the latter test represent a second index, whose value can also equal $m$. The cover therefore includes every normalized four-coordinate spectrum with $\sum x_i=0$, $\sum x_i^2=1$.
+
+\smallskip\noindent\textup{(0b) Integral inequalities.}
+For each row $([A,B],d)$ of Table~\ref{tab:low-witness}, there is one
+tuple of eighteen polynomials $a_p,b_p,r_p,\theta_p$ $(0\le p\le3)$,
+$\omega,\nu\in\Q[f,K]$ of total degree at most $d$ and with the parities
+in \eqref{eq:lowparity}. Use this tuple throughout
+\[
+ x\ge y\ge z\ge0,\qquad |q|=1,\quad q=(x,y,z)^T,\qquad
+ 1/B\le\eps\le1/A,\qquad \lambda=\Lambda q .
+\]
+The fourteen left sides of \eqref{eq:low14}, built from
+\eqref{eq:lowweights} and \eqref{eq:lowmatrix}, are strictly negative
+on this closed domain. More precisely, homogenize each left side $P$
+in $q$ by multiplying its part of spatial degree $j$ by
+$|q|^{D_P-j}$, where $D_P$ is its largest spatial degree. The parities
+make $D_P-j$ even. On putting
+$q=(1,\xi_1,\xi_1\xi_2)^T$, $\eps=(1-\xi_3)/B+\xi_3/A$, each resulting polynomial
+has a finite midpoint subdivision of $[0,1]^3\ni(\xi_1,\xi_2,\xi_3)$ on every leaf of which
+all its tensor-product Bernstein coefficients are strictly negative.
+
+\smallskip\noindent\textup{(i) Ordinary ranges.} The physical scalar coefficient fields in \eqref{eq:Qcell}, before projective substitution, multiplication by $D^{26}$ and witness interpolation, have zero coefficients of $y^iz^je^k$ for $i+j>26$ or $k>2$, coefficientwise in the lift.
+On each row of Table~\ref{tab:hv-slabs} take $c=0$ and the full closed
+triangle $\Delta$. Use the closed reciprocal interval
+$[1/S_{\rm hi},1/S_{\rm lo}]$, putting $1/\infty=0$. For the first
+row the successive endpoints are $8,9,10,11,47/4,71/6$ and the vectors
+are A, B, S11, U, U. On each reciprocal subinterval there exists one rational vector $x$ common to all its spatial leaves, with prism witnesses of the indicated counts satisfying \eqref{eq:minors} throughout these covers.
+
+\smallskip\noindent\textup{(ii) The singular fibre.}
+Section~\ref{sec:cartan} uses only the following three assertions, for the
+fixed rational vectors $x_L,x_R$ and penalties $c=1$ (left), $c=2^{-14}$
+(right) specified below, at $e=e_0$; recall $C=(1/\sqrt2,0)$ and
+$d=\max(|y-C_1|,z)$.
+\begin{enumerate}
+\item[\textbf{(ii-a)}] \textbf{Centre.} For $x=x_L$ and $x=x_R$ the
+ normalized matrix $G_{\rm base}$ of \eqref{eq:fibre-base} is positive
+ semidefinite at $C$, its eight blocks have nullities
+ $(2,0,1,0,0,1,0,0)$, and it satisfies the hypotheses of
+ Lemma~\ref{lem:schur}; the enlarged matrices of that lemma are positive
+ definite at $C$.
+\item[\textbf{(ii-b)}] \textbf{Sectors.} For $x_L$ with $w=1/4096$ and
+ for $x_R$ with $w=1/1024$, on each of the four sectors the radial
+ matrix displayed below is positive definite for $0\le t\le1$. Hence,
+ by Lemma~\ref{lem:schur}(b), that side's penalized form has a positive
+ definite representative at every point of $\Delta$ with $0<d\le w$.
+\item[\textbf{(ii-c)}] \textbf{Left exterior.} For $x_L$ and $c=1$ the
+ penalized form satisfies \eqref{eq:minors} on the 2944 leaves of a
+ triangle tree on $\Delta$ whose eleven omitted triangles lie in
+ $d<1/4096$.
+\end{enumerate}
+\noindent\emph{Data for \textup{(ii-a)}--\textup{(ii-c)}.}
+At $e=e_0$ the base Gram matrix $G_{\rm base}$ represents the
+penalized quadratic form in $Z$ up to a positive scale. At $C$
+its eight blocks must have nullities $(2,0,1,0,0,1,0,0)$.
+In the bases $U_b$ obtained from the algebraic rows in
+Appendix~\ref{app:cert}, the kernel columns must vanish at $C$,
+the leading principal minors on the complements must be positive at
+$C$, and the kernel blocks must have vanishing linear part.
+
+Use fixed rational vectors $x_L,x_R$. Put
+$B_0=6^{11}(1-4e_0)^2=161243136$, and take $\nu=1$ on the left,
+$\nu=2^{14}$ on the right, with $c=1/\nu$ on the corresponding side.
+Let $(\bar\mu,\bar k)$ be the stored polynomial base in $(h_0,z)=(y-C_1,z)$.
+For each of its 256 coordinates, the fibre entry and five Schur increments
+are its coefficients of $1,h_0,z,h_0^2,h_0z,z^2$, in that order.
+The physical base parameters are $\mu=\bar\mu/\nu$, $k=B_0\bar k/\nu$.
+The normalized matrix tested before any basis change is
+\begin{align}
+ G_{\rm base}
+ &=\frac{2}{B_0}\mathcal M\!\left(P_x(e_0,1/\nu,\bar\mu/\nu),
+                                       B_0\bar k/\nu\right)\notag\\
+ &=\frac{2}{B_0}\mathcal M\!\left(P_x(e_0,1/\nu,\bar\mu/\nu),0\right)
+              +\frac{2}{\nu}\mathcal M(0,\bar k).\label{eq:fibre-base}
+\end{align}
+Here $x=x_L$ or $x_R$ in the coefficient convention of
+Appendix~\ref{app:cert}. This matrix satisfies the stated centre and
+kernel conditions.
+Apply Lemma~\ref{lem:schur} to $U_b^{\mathsf T}G_{{\rm base},b}U_b$. In its $C_{12}$ insert the stored skew divided by $\nu$ in entry $(2,1)$ and its negative in $(1,2)$ of the two-dimensional kernel; every other skew is zero. In these units and this ordered basis,
+\[
+ A(0)\succ0,\qquad
+ \big(C_*-B_*^{\mathsf T}A^{-1}B_*\big)(0)\succ0
+\]
+in each singular block. The enlarged orders are $21,12,12$.
+For the left vector the enlarged matrices are also positive definite on
+$d\le2^{-26}$ in the chamber by the coefficient remainder test
+\eqref{eq:radius-test}; this is a cross-check and is not used in
+Section~\ref{sec:cartan}.
+
+For $x_L$ take $w=1/4096$ and for $x_R$ take $w=1/1024$.
+On each of the four rectangles $(t,q)\in[0,1]^2$ put $d=wt$ and
+$(h_0,z)=d(1,q),d(-1,q),d(q,1),d(-q,1)$, respectively.
+In each block the central basis is $U_b$ of Appendix~\ref{app:cert}, and
+$J_d=\diag(I,d^{-1}I)$ in that basis. The normalized free columns on
+\emph{both} sides are $2\mathcal M(0,e_s)$ for the 246 unit transfers
+and $-(2/B_0)\mathcal M(\ell_j,0)$ for the ten unit multipliers. Thus a
+unit added transfer has physical size $B_0$ and a unit added multiplier
+has size one on either side. Only the stored right \emph{base} is divided
+by $2^{14}$. Apply the invertible parameter change specified in the
+appendix to these columns and denote the resulting columns by $F_i^{\rm raw}$.
+On each leaf rectangle let $a_i(t,q)$ be the bilinear interpolant of its four corner values in
+$2^{-48}$ units, using its local affine coordinates. The exact radial matrix in block $b$ is
+\[
+ J_d^{\mathsf T}U_b^{\mathsf T}
+ \left(G_{\rm base}+\sum_{i=1}^{256}d^{p_i}a_i(t,q)F_i^{\rm raw}\right)_b U_b J_d .
+\]
+There are $3,44,209$ directions of orders $p_i=2,1,0$, respectively.
+All negative powers cancel column by column. On each leaf the exact polynomial satisfies the truncated degree-$(5,7)$ test \eqref{eq:rad-accept},
+including $t=0$.
+The rectangle counts are $(529,562,135,88)$ on the left and
+$(1047,951,121,111)$ on the right. The triangle tree of (ii-c) is the
+endpoint tree of Appendix~\ref{app:cert}. With Lemma~\ref{lem:schur} and
+the covering argument at the start of Section~\ref{sec:cartan},
+(ii-a)--(ii-c) show that the left form admits a positive semidefinite
+representative on $\Delta$ and a positive definite one on
+$\Delta\setminus\{C\}$.
+
+\smallskip\noindent\textup{(iii) The two windows.}
+For each side set $e=e_0+r(e_1-e_0)$, $0\le r\le1$,
+where $e_1=100/1199$ on the left and $100/1201$ on the right. Use
+$P_0,R$ of Lemma~\ref{lem:transfer} with that side's $(x,c)$.
+On the left exterior the residual $R$ satisfies \eqref{eq:minors} on
+2962 prisms, using the restriction of the same endpoint multipliers as
+in \textup{(ii)}. The left core consists exactly of the eleven omitted
+leaves of that endpoint tree. On the right the region is the closed
+half-square in the chamber
+\[
+ \Delta\cap\{|y-1/\sqrt2|\le w,\ 0\le z\le w\},\qquad w=1/1024 .
+\]
+It has width $2w$ and height $w$, and the independent right core
+uses 25 triangles to cover it. On the left core and on the intersections
+of the right triangles with this region, the endpoint multipliers from
+\textup{(ii)}, including the central choice, lie
+in a box $m+\prod_i[-b_i,b_i]$. On each left triangle $R$ passes
+\eqref{eq:minors} for each of the 20 choices $m\pm10b_i\mathbf e_i$.
+On each right triangle it does so for the 64 choices formed from the
+four corners of the first two coordinate intervals and the sixteen
+points $m'\pm8b_j\mathbf e_j$ of the other eight coordinates. Here $\mathbf e_i$
+denotes a coordinate vector and $m'$ is the last eight coordinates of
+$m$. Each test uses the entire closed parameter interval $[0,1]$. The core tests comprise $11\cdot20=220$ prisms on the left and $25\cdot64=1600$ on the right; with the 2962 left-exterior prisms these are the $4782$ residual prisms.
+
+For the right exterior, the unpenalized form $P_{x_R}(e,0,\mu)$ itself
+satisfies \eqref{eq:minors} on 3457 prisms over $[100/1201,1/12]$.
+The twelve omitted spatial triangles lie in $d<1/1024$. Thus the
+strict conclusions on the full chamber apply on $[1199/100,12)$ and
+$(12,1201/100]$. At $12$ itself the full-chamber assertion used is the
+penalized inequality in \textup{(ii)}.
+\end{finite}
+\begin{proof}[Confirmation]
+For part (0a), the closed interval tree at $\tau_n=1/4$ in Appendix~\ref{app:gapboxes} verifies the maximum-point bounds. For (0b), the Bernstein coefficients certify every row of Table~\ref{tab:low-witness}. The archive supplies the scalar inputs and witness records. The ordered right core triangles are regenerated by the subdivision rule in Appendix~\ref{app:cert}. Part (i) uses the nine ordinary manifests. Part (ii) uses the central minors and Schur tests for (ii-a), the sector covers for (ii-b) and the left endpoint exterior for (ii-c). Part (iii) uses the left exterior and left core residuals, the direct right exterior and the right core residual. Appendix~\ref{app:cert} specifies the tests and replay commands.
+\end{proof}
+
+\section{Equality and the classification}\label{sec:cartan}
+\paragraph{How the cells cover the chamber.}
+A binary subdivision into two closed children covers its parent at
+each step. Under the projective chart the point with local barycentric
+coordinates $q_i$ has physical barycentric coordinates
+$q_iD_i/\sum_jq_jD_j$, where $D_i$ is the denominator at vertex $i$.
+Dividing by the $D_i$ and normalizing gives the inverse. Hence the
+physical triangle is precisely the convex hull of the vertex images.
+The half-square $d\le w$ in the chamber is convex, so the vertex tests
+also cover entire omitted triangles, including their edges. To see
+coverage by the four sectors, compare $|h_0|$ to $z$ and take the sign
+of $h_0$.
+At $d>0$ the radial congruence in Lemma~\ref{lem:schur} is invertible,
+and at $d=0$ Theorem~\ref{thm:F}(ii) gives the central matrix itself.
+
+The left core is obtained by following the same endpoint-tree branches
+to their omitted leaves. On the right, all twelve exterior holes lie in
+the half-square, and the independent core tree tests whole triangles
+whose union covers it. Matching to the penalized endpoint is needed only
+on their intersections with the half-square.
+
+For transfer, if $|u_i-m_i|\le b_i$, assign weight
+$|u_i-m_i|/(10b_i)$ to $m+\operatorname{sgn}(u_i-m_i)10b_i\mathbf e_i$
+when $b_i>0$. These weights sum to at most one. Divide the unused
+mass equally between any opposite pair. This gives barycentre $u$,
+also when some radii vanish. The eight-coordinate argument uses $8$
+in place of $10$, and multiplying convex weights proves the assertion
+for a product with a rectangle. At a fixed point the residual matrix is
+jointly affine in the endpoint multipliers, residual multipliers and
+Gram parameters. Convex combinations of the positive representatives
+therefore supply a positive representative at the actual endpoint
+multipliers. This is the compatibility needed in \eqref{eq:transfer}.
+
+\begin{proposition}\label{prop:cartan}
+A closed connected minimal immersion with $S=12$ and chamber spectrum
+$C$ everywhere covers Cartan's minimal hypersurface.
+\end{proposition}
+\begin{proof}
+At $C$ the chart spectrum has $s=6$. Returning to the unit sphere multiplies it by $\sqrt{12/6}=\sqrt2$, so its four eigenvalues are
+\[
+ \sqrt2+1,\quad \sqrt2-1,\quad 1-\sqrt2,\quad -1-\sqrt2 .
+\]
+Changing the local normal permutes this set. In particular $f_3=0$, $K=((\sqrt2+1)(\sqrt2-1))^2=1$, and \eqref{eq:simons} gives $|\nabla h|^2=12(12-4)=96$. The eigenvalues are distinct and constant, hence every local image patch is isoparametric.
+
+By M\"unzner's polynomial extension theorem, one image patch lies in a level of a quartic polynomial on the sphere \cite[pp.~62--67]{Muenzner1}\cite[Theorem~15]{CR}. Its spherical restriction $f$ satisfies $|\nabla f|^2=16(1-f^2)$ by \cite[(40)]{CR}. The largest curvature on the patch is $\sqrt2+1=\cot(\pi/8)$, so the Cartan--M\"unzner angle gives the level value $\cos(4\cdot\pi/8)=0$, independent of the normal choice \cite[Remarks~8--9]{CR}. This intermediate level is regular and compact. Theorem~16 and Remark~9 of \cite{CR} give connectedness and uniqueness of the compact extension of the patch.
+
+The compact regular level is complete and has four simple curvatures. Takagi's classification \cite{Takagi} of hypersurfaces in a sphere with four distinct constant principal curvatures, one of which is simple, applies here, since all four multiplicities equal one, and identifies its family as Cartan's \cite{Cartan,Cartan1940}. The curvatures are $\cot(\theta+j\pi/4)$, $0\le j\le3$, $0<\theta<\pi/4$. Their sum is the logarithmic derivative $4\cot4\theta$ of the product formula for $\sin 4\theta$. Its unique zero is $\theta=\pi/8$.
+
+Fix the polynomial and the level containing the first patch. Each overlapping patch lies in a connected real analytic regular level by the same extension theorem. The fixed polynomial is constant on the open overlap and hence, by the analytic identity theorem, on the new patch. A finite chain along a path places the whole component in the fixed level.
+
+The immersion into this level is a local diffeomorphism by equal dimensions. Its image is open and compact, hence all of the connected level. Compactness also gives properness and finite fibres, so the original immersion on the component is a finite covering.
+\end{proof}
+
+\begin{proof}[Geometric deduction of Theorem~\ref{thm:main}]
+Table~\ref{tab:deduction} lists, for each range of $S$, the part of the
+chamber $\Delta$ involved, the part of Theorem~\ref{thm:F} that supplies
+the finite input, and the result of the text that turns it into the
+conclusion; $C$ and $d$ are as in Section~\ref{sec:certify}.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.27\linewidth}>{\raggedright}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Range of $S$ & Region of $\Delta$ & Part of Theorem~\ref{thm:F} & Used through\\
+\midrule
+$(4,161/20]$ & all spectra & (0a), (0b) & Propositions~\ref{prop:lowgap}, \ref{prop:low}; Section~\ref{sec:lowdiv}\\
+$[8,S_-]$, $[S_+,\infty)$ (ordinary slabs) & $\Delta$ & (i), Table~\ref{tab:hv-slabs} & Lemma~\ref{lem:bern}; Proposition~\ref{prop:forcing}, strict case\\
+$[1199/100,12)$ & $P_0\succeq0$ on $\Delta$: centre, four sectors and left outer triangles; $R\succ0$ on left exterior and left core & (ii-a)--(ii-c), left, for $P_0$; (iii) left for $R$ & Lemmas~\ref{lem:schur}, \ref{lem:transfer}, \ref{lem:bern}; Proposition~\ref{prop:forcing}\\
+$(12,1201/100]$ & exterior directly; on the half-square core $d\le1/1024$: $P_0\succeq0$ (right centre and sectors), $R\succ0$ & (iii) right exterior; (ii-a), (ii-b), right, for $P_0$; (iii) right core for $R$ & Lemmas~\ref{lem:bern}, \ref{lem:schur}, \ref{lem:transfer}; Proposition~\ref{prop:forcing}\\
+$S=12$ & $C$; sectors $0<d\le1/4096$; left exterior & (ii-a)--(ii-c), left vector & Lemma~\ref{lem:schur}; Proposition~\ref{prop:forcing}, non-strict case; Proposition~\ref{prop:cartan}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:deduction}Table~\thetable. From Theorem~\ref{thm:F} to Theorem~\ref{thm:main}.
+\end{minipage}
+\end{center}
+
+By Proposition~\ref{prop:low} it suffices to classify $S>8$. On each closed ordinary prism the control inequalities give a positive definite representative by Lemma~\ref{lem:bern}. The strict case of Proposition~\ref{prop:forcing} therefore excludes the ordinary slabs of Theorem~\ref{thm:F}. The last slab $(S\ge15)$ uses $0\le1/S\le1/15$, which contains the reciprocal of every finite $S\ge15$; at zero the polynomials are evaluated by substitution and no geometric jet at infinity is needed.
+
+Since $1199/100\le S_-<12<S_+\le1201/100$, Lemma~\ref{lem:transfer} on the left and on the right core, together with the direct right exterior in Theorem~\ref{thm:F}(iii), close both remaining intervals. The convex combinations above use the endpoint and residual for the same global divergence on each side. Thus $S=12$.
+
+At equality the original central matrix is positive semidefinite by Theorem~\ref{thm:F}(ii-a). On the punctured sectors $0<d\le1/4096$ the radial matrices give strict positivity by (ii-b) and Lemma~\ref{lem:schur}(b), and the left endpoint exterior is strict by (ii-c). The non-strict case of Proposition~\ref{prop:forcing} and Theorem~\ref{thm:F}(ii-a)--(ii-c) give $K$ constant and $(y,z)=(1/\sqrt2,0)$ everywhere. Proposition~\ref{prop:cartan} identifies each image and proves the covering assertion.
+\end{proof}
+
+\section{Comparison with earlier pinching and classification results}\label{sec:comparison}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright}p{0.27\linewidth}>{\raggedright}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Method & What it gives in dimension four & Where it stops \\
+\midrule
+Peng--Terng, integrated curvature identities \cite{PT1,PT2}
+& $S>4$ implies $S>4+1/48$ for constant $S$.
+& Gives a gap just above the Clifford value. \\
+\addlinespace
+Yang--Cheng \cite[Theorem~1]{YC98}
+& $S>4$ implies $S\ge16/3$ for constant $S$.
+& Leaves the range $S\ge16/3$ open. \\
+\addlinespace
+R.~Chen, symmetrized Hessian and mixed-moment estimates \cite[Theorem~1.1]{Chen26}
+& $S>4$ implies $S>340/59$ for constant $S$.
+& Weaker than $32/5$; leaves $S>340/59$ open. \\
+\addlinespace
+Cheng--Li--Wei--Yin, Yang--Cheng function with a fixed coefficient \cite[Theorem~1.1]{CLWY}
+& $S>4$ implies $S>6$ for complete hypersurfaces with constant $S$.
+& Weaker than $32/5$; leaves $S>6$ open. \\
+\addlinespace
+Li--Xu--Xu--Zhao, maximum principle and derivative estimates \cite[Theorem~1.1]{LXXZ}
+& $S>4$ implies $S>32/5$ for complete hypersurfaces with constant $S$.
+& Leaves the range $S>32/5$ open. \\
+\addlinespace
+Ding--Xin and Lei--Xu--Xu, pointwise pinching \cite[Theorems~1.1--1.2]{DX} and \cite[Main Theorem]{LXX}
+& Clifford rigidity for $4\le S\le4+\delta(4)$, allowing variable $S$. Lei--Xu--Xu give $\delta(4)=2/9$.
+& Requires pointwise pinching near $4$. Ding--Xin's explicit $n/23$ bound requires $n\ge6$. \\
+\addlinespace
+Extra-invariant classifications (Deng--Gu--Wei, Tang--Yan and others)
+& Isoparametricity under additional curvature hypotheses.
+& Requires a Willmore condition, constant cubic trace, or constant determinant, depending on the result. \\
+\addlinespace
+Zhang, joint Hessian estimate and Bernstein check \cite[Theorem~1.2]{Zhang}
+& $S>4$ implies $S>8$ for constant $S$.
+& Leaves the range $S>8$ open. \\
+\addlinespace
+Author's earlier Hessian maximization \cite[Theorem~4 and Proposition~7.4]{Yu1}
+& Excludes $[41/10,161/20]$.
+& The estimate stops at $161/20$. Maximizing out the Hessian discards its free components. \\
+\addlinespace
+Single global vector without one-sided windows \eqref{eq:zero}
+& Gives a divergence of zero integral for each fixed $S$.
+& Strictness at $S=12$ is impossible because the Cartan hypersurface realizes equality (Section~\ref{sec:window}). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The constant-$S$ bounds in the first five rows come from $S>n+1/(12n)$ for
+$n\ge3$ \cite{PT1}, as stated in the introduction of \cite{TY},
+$S\ge4n/3$ for $n>3$, $S>85n/59$ for closed hypersurfaces with $n\ge4$,
+$S>3n/2$ for complete hypersurfaces with $n\ge4$, and $S>8n/5$ for $n\ge4$,
+respectively. In dimension four the bounds of \cite{Chen26} and \cite{CLWY}
+are $340/59<5.77$ and $6$, both below $32/5$. The first version of
+\cite{CLWY} also stated $S>200000/29609$ (about $6.755$) for $n=4$ in its
+Theorem~1.2; this statement does not appear in the current version, and no
+step of this paper uses it.
+The explicit Lei--Xu--Xu bound is $\delta(n)=n/18$, so $\delta(4)=2/9$.
+The bound $S>8n/5$ was obtained independently in \cite{YuGap} and
+\cite[Theorem~1.1]{LXXZ}; both are dated 30 November 2026.
+In dimension four it is the bound $S>32/5$ of Step~2.
+Section~\ref{sec:lowgap} specializes the argument of \cite{YuGap} to a
+closed immersion so that the paper is self-contained, and no step of the
+proof uses \cite{LXXZ}.
+
+For constant $S>0$ the Willmore equation reduces to $f_3=0$, the case
+classified by Deng, Gu and Wei \cite{DGW}. Tang and Yan require
+constant $f_3$ and $12-S\ge0$ \cite[Corollary~1.1]{TY}. The other results in
+that row assume constant third mean curvature $H_3=f_3/12$
+\cite[Theorem~1.8]{HXZ} or constant $K=\det A$
+\cite[Theorem~1.1]{GLLY} and \cite[Theorem~1.11]{DK}.
+
+The proof here retains the free Hessian components. The degeneracy at
+$S=12$ motivates a semidefinite endpoint estimate and separate one-sided
+windows, with Lemma~\ref{lem:transfer} supplying strictness where an endpoint
+estimate is combined with a positive residual.
+
+\paragraph{Acknowledgment.}
+Claude Code (Anthropic) and OpenAI Codex were used for numerical searches,
+generation and replay of the certificates, and drafting of the exposition;
+the author is responsible for the content.
+
+\appendix
+\section{Computer confirmation of Theorem F}\label{app:cert}
+\subsection{The endpoint box test for F(0a)}\label{app:gapboxes}
+The four outer variables $(m,p,h_4,\tau_n)$ of F(0a) are sufficient because all higher moments used in Section~\ref{sec:lowgap} have explicit enclosures. For any subcollection with moments $s_j$, the necessary tests are
+\[
+ s_2,s_4\ge0,\quad s_3^2\le s_2s_4,\quad s_4\le\min(s_2^2,R_0s_2),\quad
+ 2s_2s_4-s_3^2\le s_2^3 .
+\]
+The first three follow from squares and Cauchy--Schwarz. For the last, normalize $s_2=1$. Then $s_4-s_3^2=\sum_{i<j}x_i^2x_j^2(x_i-x_j)^2\le2\sum_{i<j}x_i^2x_j^2=1-s_4$, since $(x_i-x_j)^2\le2s_2$. Rescale, with $s_2=0$ immediate. For the whole spectrum $|p|\le m$, $h_4\le R_0$ and $0\le v\le1/2$ follow from the unit second moment and these inequalities. Projection of a coordinate vector off the orthonormal pair $\sqrt{\tau_n}\one,x$ gives $X^2+\tau_n\le1$ and $(X^2-pX-\tau_n)^2\le v(1-\tau_n-X^2)$ since $\phi$ is perpendicular to both.
+
+For the moments $(u_2,u_3,u_4)$ after removing the distinguished
+index, intersect the $u_4$-interval with $[0,\min(u_2^2,R_0u_2)]$
+using upper endpoints and test the two inequalities involving $u_3^2$.
+When a second, independently indexed coordinate $X$ is removed, use
+$(s_2,s_3,s_4)=(u_2-X^2,u_3-X^3,u_4-X^4)$. Test $s_2,s_4\ge0$,
+$s_4\le s_2^2$ and both inequalities involving $s_3^2$. In every
+coordinate test use the squared projection bound for $X$. A strict
+violation excludes that box or coordinate bin.
+
+With $f_m=m^2-pm-\tau_n$, splitting the distinguished term off $W$ gives
+\[
+ W\le \overline W:=\min\{v/2,\ R_0 f_m^2+w_0^2[v-f_m^2]_+\}.
+\]
+For the remaining indices $|u_5|\le w_0 u_4$ and
+$0\le u_6\le w_0^2u_4$. In weights $x_i^2$, the covariance of $x_i$
+and $x_i^2$, multiplied by $u_2^2$ for the normalized weights
+$x_i^2/u_2$, gives
+\[
+ (u_2u_5-u_3u_4)^2\le(u_2u_4-u_3^2)(u_2u_6-u_4^2)
+ \le(u_2u_4-u_3^2)u_4(u_2 w_0^2-u_4).
+\]
+This is Cauchy--Schwarz after centering both variables. If $u_2=0$,
+all $u_j=0$. Intersect the resulting range of $m_5=m^5+u_5$ with the first bound (the covariance division is used only for a lower endpoint of $u_2$ greater than $\lfloor 2^{22}/100\rfloor/2^{22}$), and enclose $m_6=m^6+u_6$. For $Q_c$ intersect the moment expression with $|Q_c|\le 2\sqrt{h_4\overline W}/3$, by Cauchy--Schwarz on $x_i^2$ and $x_i\phi_i$. The Schur tests for $V_*$ may use just a lower bound for $C^2/B$ when $\inf C^2>0$ and $\sup B>0$. A lower bound above $\sup V_0$ excludes the coordinate. For $\gamma$ use $1$, or, when $0\le\sup V_*<\inf V_0$, the upper endpoint of $(\sup V_*)/(\inf V_0)$. All these replacements enlarge the upper bound in \eqref{eq:gaprepeat}.
+
+For precision, the triple $(i,f,e)$ is fixed on a leaf and encodes
+$L=i/10$, $\alpha=(f/100)(4+4L/3)$ and $N_1=ep/8$. The list tried,
+in order, is
+\begin{itemize}
+\item $(i,f)=(10,100),(0,80),(5,70),(15,100),(5,90),(8,80),(13,90),(2,60)$, with $e=0$;
+\item $e=0$, $f\in(100,90,80,70,60,50,40,20,0)$, $i\in(0,3,6,9,12,15,18,20)$, and then $f\in(65,75,85,95)$, $i\in(0,2,4,6,8,10,12,15)$;
+\item $e\in(-2,2,-4,4,-1,1)$, $f\in(70,75,80,85,90,100)$, $i\in(0,4,8,12)$, with the last index $i$ varying fastest in each product.
+\end{itemize}
+Put $D_0=2^{22}$. Store $[l,h]$ as the integers $D_0l,D_0h$, each of absolute value $<2^{31}$. For a product, take the minimum and maximum of the four endpoint products, divide by $D_0$ and round down and up, respectively. Division by a positive interval uses the same extremal rule on quotients, rounding outwards after restoring scale. Squaring includes zero as the minimum whenever the interval crosses zero. For a nonnegative radicand a floating-point initial guess for the square root is adjusted until integer square comparisons give the floor and ceiling. These operations enclose the exact reals by induction, and the endpoint bound keeps products within signed 64-bit range.
+
+The leaves may sharpen the secant parameter $w$ without changing
+$w_0$ in the moment and $V_*$ bounds. Enclose the distinguished value
+$X=m$ separately. For the remaining indices divide
+$[-\sup w_0,\sup w_0]$ into closed bins using integer floors of the
+equally spaced cut points. Let $c$ be the maximum of zero and the
+negatives of the lower endpoints of surviving bins. Every spectral
+coordinate is then at least $-\min(w_0,c)$, so use this minimum for
+$w$ in the secant. As the largest coordinate width passes below
+$1/40,1/180,1/450,1/2500$, the bin count increases from $32$ to
+$64,128,384,2048$. The thresholds are truncated in grid units and
+the width is taken after intersecting the outer $p,h_4$ ranges.
+The checker evaluates $\chi=(6+2L)((100-f)/100)$ and uses the
+positive part $[(m-X)(X+w)]_+$ of the secant slack, which equals
+the slack on admissible spectral data. These evaluation choices
+matter to the reported tree counts because algebraically equivalent
+interval expressions can give different widths. The $q=0$ test is
+tried first. For $q=1,1/2$ the checker requires $\inf \beta_q\ge1/16$.
+A failed sufficient test leads to another choice or a bisection.
+
+To evaluate $\Xi$, the contribution $\alpha v+[L^2Q_\phi-(3/2+L)v]/t$ is bounded using the smaller of
+\[
+ [\alpha-(3/2+L-L^2/2)/t]v,\qquad
+ [\alpha-(3/2+L-L^2/6)/t]v+2L^2\overline W/(3t).
+\]
+These follow from $Q_\phi\le v/2$ and $6Q_\phi=v+4W$. For $N_1=0$ the two $t$-dependent trace terms $3t\tau_n/2-6\tau_n(t/2+2Lv/3)^2/[t(1+4\tau_n)]$ combine to $\tau_n[6t\tau_n-4Lv-8(Lv)^2/(3t)]/(1+4\tau_n)$. For nonzero $N_1$ put $\delta=N_1p$. Expanding the difference of the two squares adds $E_1/t-\tau_n\delta[4+8(2Lv+\delta)/(3t)]/(1+4\tau_n)$. Thus both evaluation orders bound the expression derived in \eqref{eq:gapmaster}. At a surviving outer box the same multiplier triple must give strict upper endpoints in \eqref{eq:gapdistinct} and \eqref{eq:gaprepeat} for every surviving $X$. If no triple succeeds, bisect the original box in the first coordinate maximizing width times the corresponding weight in $(3,2,3,2)$. The cut is the sum of the two integer grid endpoints divided by two, truncated toward zero. Both children include the cut. An unsplittable unresolved box or depth limit is a failure. Induction from the leaves certifies the full root including its boundary.
+
+From the archive's \path{anc/gap} directory, F(0a) is confirmed by
+\begin{verbatim}
+c++ -std=c++17 -O3 check_gap.cpp -o check-gap
+./check-gap 3 8 4 4
+\end{verbatim}
+The arguments specify $t=3/8$ and $\tau_n\in\mathcal T_4$ (the last two
+arguments are the reciprocals of the endpoints of the $\tau_n$-interval,
+an argument $0$ encoding the endpoint $0$).
+The run ends with \texttt{COVERED cells=1353 excluded=380 empty=297
+depth=19}: it visits 1,353 nodes, rejects 297 leaves by the outer
+moment tests and discharges 380 further leaves, through depth 19.
+The second counter includes rejection of an impossible distinguished
+coordinate as well as success of the strict sign tests. The binary
+tree thus has $297+380=677$ leaves. A nonpositive denominator for
+interval division, an invalid endpoint range, or an unresolved box
+precludes a successful exit.
+
+\emph{Remark.} The driver \texttt{python3 -B check\_gap.py} in the same
+directory tests the tensor and scalar formulas on exact rational
+inputs (the derivations in Section~\ref{sec:lowgap} establish the
+identities) and then runs the same checker with arguments
+\texttt{3 8 0 3}, that is, on the dimension-independent box
+$0\le\tau_n\le1/3$ of \cite[Theorem~1]{YuGap}. It reports 9,518,711
+visited nodes, 166,610 outer rejections and 4,592,746 further
+discharged leaves (4,759,356 leaves), with maximum depth 38. Since this
+box contains $\tau_n=1/4$, it gives a second confirmation of F(0a),
+but the four-dimensional run above is the one used here.
+
+\subsection{The fifteen interval certificates for F(0b)}\label{app:low-witness}
+Table~\ref{tab:low-witness} specifies the spectral intervals and the
+degree allowed in $(f,K)$. In each row the same rational coefficients
+are used for every spectral direction and every $\eps$ in the stated
+interval. Each entry $(\mathsf{name},p,i,j,a/b)$ of
+\path{low/certificates.json} assigns the exact coefficient $a/b$ of
+$f^iK^j$ in $\mathsf{name}_p$, with $p=0$ for $\omega,\nu$.
+The file names \texttt{rho} and \texttt{tau} denote $r_p$ and $\theta_p$.
+Unlisted coefficients are zero. For instance the nonzero constants
+in the first row are
+\[
+\begin{split}
+ (a_1,a_3,b_0,b_2,r_0,r_2)&=(-3/8,761/8,505/16,100,-417/8,-100),\\
+ (\theta_1,\theta_3,\omega,\nu)&=(1207/16,-505/16,100,100).
+\end{split}
+\]
+All interval endpoints are included. Successive intervals meet or overlap,
+as can be checked directly from the first two columns.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\begin{tabular}{@{}rrr rrr@{}}
+\toprule
+$A$ & $B$ & $d$ & Coefficients & Triangle nodes & Box nodes\\
+\midrule
+$41/10$ & $23/5$ & 0 & 10 & 20 & 16\\
+$9/2$ & $27/5$ & 1 & 28 & 14 & 14\\
+$53/10$ & $61/10$ & 1 & 28 & 34 & 22\\
+$61/10$ & $13/2$ & 1 & 28 & 56 & 30\\
+$13/2$ & $34/5$ & 2 & 56 & 46 & 22\\
+$34/5$ & $71/10$ & 2 & 56 & 52 & 24\\
+$71/10$ & $73/10$ & 2 & 56 & 52 & 28\\
+$73/10$ & $15/2$ & 2 & 56 & 36 & 26\\
+$15/2$ & $38/5$ & 2 & 56 & 44 & 34\\
+$38/5$ & $77/10$ & 3 & 92 & 78 & 42\\
+$77/10$ & $39/5$ & 3 & 92 & 170 & 62\\
+$389/50$ & $197/25$ & 4 & 138 & 100 & 54\\
+$787/100$ & $159/20$ & 4 & 138 & 184 & 102\\
+$397/50$ & $8$ & 4 & 138 & 220 & 94\\
+$799/100$ & $161/20$ & 5 & 192 & 128 & 70\\
+\midrule
+\multicolumn{3}{r}{Total} & 1164 & 1234 & 640\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:low-witness}Table~\thetable.
+Low-range witnesses. The coefficient column counts the monomials
+$f^iK^j$ with $i+j\le d$ allowed by \eqref{eq:lowparity} in the eighteen
+multipliers $a_p,b_p,r_p,\theta_p$ $(0\le p\le3)$, $\omega,\nu$; each
+certificate lists all of them, and every listed coefficient is nonzero.
+Each node count sums fourteen binary trees, one for each signed polynomial.
+\end{minipage}
+\end{center}
+The ray coordinates in F(0b) cover the chamber. Each nonzero direction
+has $x>0$ and $\xi_1=y/x$. Take $\xi_2=z/y$ when $y>0$ and $\xi_2=0$ when
+$y=0$. Multiplication by the positive ray factor $|q|^{D_P}$ carries
+the normalized sign to the homogenized polynomial on the ray.
+To obtain the box controls, write the transformed polynomial in powers
+of $(\xi_1,\xi_2,\xi_3)$, with multidegree bounded by $(n_1,n_2,n_3)$. The
+coefficient at multi-index $j$ is
+\[
+ B_{j}=\sum_{i\le j}a_{i}
+       \prod_{s=1}^3\binom{j_s}{i_s}/\binom{n_s}{i_s}.
+\]
+Indeed $\binom{j}{i}\binom{n}{j}=\binom{n}{i}\binom{n-i}{j-i}$ and
+the binomial theorem expand $\xi^i$ in the degree-$n$ basis. The product
+basis is nonnegative and sums to one, including on faces. For each
+bisection the child controls are obtained by averaging adjacent
+controls at the midpoint in that coordinate. This follows by substituting
+the affine half-interval maps in the univariate basis and expanding
+with the same binomial identity. Positive common denominators can thus
+be cleared at the root and at each split.
+
+The program \path{low/check_box.py} applies this test to the negatives of
+the displayed left sides, asking for positive integer controls.
+An independent coordinate check in \path{low/check_triangle.py} writes
+$q=(a+b+c,b+c,c)$, with $a,b,c\ge0$, $a+b+c=1$. On this simplex the
+homogeneous monomial $a^i b^j c^k$ of degree $D$ has simplex
+Bernstein coefficient $i!j!k!/D!$ at its index. The checker uses this
+basis times the univariate basis in $w$ and bisects triangle edges.
+Both runs certify all $15\cdot14=210$ strict signs. The triangle trees
+have 722 leaves and maximum depth 12, the box trees 425 leaves and
+maximum depth 7. In each family the leaf count is half the sum
+of the node count and the number of roots. The command
+\texttt{sh run\_all.sh} in \path{low} checks input digests and compares
+all five outputs with their records. Of those five,
+\path{check_symbolic.py} compares the polynomial constructions,
+and the example and early-theorem checks supply additional tests.
+Either complete sign check suffices for F(0b).
+
+\subsection{From a coefficient to a closed cell}
+\begin{lemma}[Finite positivity criterion]\label{lem:bern}
+Suppose a polynomial Gram representation on a prism is written in a tensor product Bernstein basis, $G(p)=\sum_\alpha\beta_\alpha(p)G_\alpha$. For each coefficient one may add any symmetric $K_\alpha$ for which $Z(\tau,u)^{\mathsf T}K_\alpha Z(\tau,u)$ is the zero polynomial in $(\tau,u)$. If the adjusted coefficient matrices are positive definite, the same polynomial has a positive definite representative everywhere on the closed prism.
+\end{lemma}
+\begin{proof}
+A multinomial expansion of $(a+b+c)^k$ in triangle barycentric coordinates and of $(r+(1-r))^l$ on the interval shows that the Bernstein weights are nonnegative and sum to one on the closed prism. For any nonzero vector, its quadratic form under the adjusted sum is a convex combination of positive numbers. The total change represents $\sum_\alpha\beta_\alpha Z^{\mathsf T}K_\alpha Z=0$ on the lift. Thus the matrices used on adjoining cells need not agree on their common face.
+\end{proof}
+
+For each ordinary row the manifest in Table~\ref{tab:hv-slabs} names the files of rational coefficients,
+indexed by field and weight. The left vector equals the exact decimals
+in \path{K_x_12_converged.json} plus the keyed rational corrections in
+\path{cartan4_balanced.json}. The right vector is
+the rational seed \path{coeff6_right_bundle3.json} plus $2^{-14}$
+times the corrections in \path{cartan6_final_right_fiber.json}.
+
+\paragraph{Order of the global coefficients.}
+Use $f$ for the file string \texttt{f} representing $f_3$, and $K$ for \texttt{K}, in that order. Write $P=(p,q,r)$ for the nondecreasing triples of Table~\ref{tab:fam} in lexicographic order
+$(001),(002),(003),(011),(012),(111)$, and $T_P=(\mathrm{T},p,q,r)$. The ordered gradient pairs are $(f,f),(f,K),(K,K)$. In the table below each loop is nested from left to right, with the rightmost variable changing fastest. Bits and powers increase, subject to the restrictions in Table~\ref{tab:fam}. A pair in a loop occupies one position in the loop order.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+Row & Archive tuple & Loops from outer to inner\\\midrule
+a & $(\mathrm{F1},g,a)$ & $g,a$ ($a=0,1,2,3$)\\
+b & $(\mathrm{Va},T_P)$ & $P$\\
+c & $(\mathrm{Vb},T_P)$ & $P$\\
+e & $(\mathrm{al},g,a,P)$ & $g,a,P$\\
+g & $(\mathrm{be},a,g,b,g',c)$ & $a,(g,g'),b,c$\\
+h & $(\mathrm{ga},a,b,c,d,e)$ & $a,b,c,d,e$\\
+k & $(\mathrm{de},a,b,c,g,d)$ & $a,b,c,g,d$\\
+q & $(\mathrm{ep},g,a,g',g'',c)$ & $g,a,(g',g''),c$\\\bottomrule
+\end{tabular}
+\end{center}
+Here the upright labels denote literal, case-sensitive strings. For each of the last five rows enclose the displayed tuple $k$ in $(\mathrm{TTT},k)$. Traverse the rows once. For each even key append the coefficients of $1$ then $12K$, with exponent pairs $(0,0),(0,1)$. For an odd key append only the coefficient of $f_3$, with pair $(1,0)$. This orders all 195 entries of the left seed, whose finite decimals are read as rationals.
+
+\paragraph{Fibre coordinates in the archive.}
+In \path{cartan4_balanced.json} and \path{cartan6_final_right_fiber.json}, the array \texttt{witness} is the constant row. The five rows \texttt{w} of \path{cartan4_balanced_schur.json} and \path{cartan6_final_right_schur.json} have the monomial order in F(ii); each pair $(a,b)$ means $a+b\sqrt2$. Each row gives the ten local coordinates followed by the 246 transfers, ordered by first occurrence of the monomial in the lexicographic slot list and then by alternate slot.
+
+To see the relative factor in \eqref{eq:fibre-base}, the checker puts the signed polynomial coefficient in its first slot, divided by $B_0$. This uses the stored scale for the base polynomial. It subtracts $\bar k$ from the first slot and adds it to the alternate, then uses factor two for diagonal slots and one for off-diagonals. This is precisely twice the Gram matrix in the $J_s$ convention. The stored right base uses $(\nu x_R,1)$; dividing the entire packed base by $\nu$ gives \eqref{eq:fibre-base} for $(x_R,1/\nu)$. The same reasoning holds for all five polynomial increments. The free columns added to this base are in the common units displayed in F(ii).
+
+For example $t_1^2t_3^2$ first occurs at $(t_1^2,t_3^2)$ in the trivial block, and its sole alternate is the diagonal of $t_1t_3$ in mask 5. On the left that central diagonal in the packed matrix is
+\[
+ 2\bar k=2\,\frac{1130667669373244568078187690783}
+                    {1565515579392000000000000000000}.
+\]
+Its physical Gram entry before normalization is $B_0\bar k$. This entry is independent of the global divergence.
+
+The spatial degree bound also follows from the tensor formulas. The degrees of $h,T,\rho V,\rho$ are at most $1,1,5,4$ in $(y,z)$. Counting numerator degree less four per denominator $\rho$, a $T$ saves one degree relative to its dilation weight and a $V$ saves two. Each homogenizing $\eta=|T|^2/\rho$ saves two more relative to its weight zero. Every term of jet weight four thus saves four degrees. Clearing by $\rho^2$ gives at most $W+8-4$ and restoring by $s^{(22-W)/2}$ gives $26$.
+
+The checker re-expands the cleared divergence, the ten relations and
+the scale $s^{11}(1-4e)^2$ of the Gram-kernel directions. From the
+rational monomial expansion it checks the degree bounds $26$ in
+$(y,z)$ and $2$ in $e$. Substitution and multiplication by $D^{26}$
+give homogeneous spatial degree $26$. For example the spatial vertex
+$a=1$ has $s=4$, so the unrounded scale at the corner $e=1/8$ is
+$4^{11}(1-4/8)^2=2^{20}$. For a slab with endpoints $e_l,e_r$ the
+three temporal Bernstein coefficients of $e^2$ are
+$e_l^2,e_le_r,e_r^2$. This rule applies also when $e_l=0$.
+
+For the extension rows put $e_a=1/S_a$, with $S_a=1199/100$
+or $1201/100$. The trial endpoints $S_b$ are $2399/200$ and
+$4803/400$, respectively. Each final spatial triangle covers the
+reciprocal interval from $e_a$ to $e_a+(1/S_b-e_a)2^{-j}$.
+The greatest depths $j=2,3$, respectively, give precisely $S_-,S_+$
+on taking the common intersection and inverting.
+
+The ordinary tree recursively bisects a triangle edge or the time interval, in
+each case retaining both children. At each prism's six vertices are ten
+local multipliers and $246$ Gram-kernel coordinates. Interpolate
+affinely on the triangle and linearly in time. The products have
+Bernstein bidegree $(27,3)$, also for a residual by the degree bounds
+above. The \hypertarget{bernstein-product}{Bernstein product rule}
+for multiplication by the $i$th
+barycentric coordinate takes the coefficient at index $\alpha-e_i$
+to the term with factor $\alpha_i/27$ at $\alpha$, where
+$|\alpha|=27$. Multiplication by the normalized time coordinate gives
+the factor $j/3$ at $j$, using the old coefficient $j-1$; multiplication
+by its complement gives $(3-j)/3$ using $j$. There are consequently
+$\binom{29}{2}\,4=1624$ symmetric coefficient matrices per prism.
+An exact adjustment in the kernel of the Gram map at any one
+coefficient leaves the represented polynomial unchanged. Each
+Bernstein basis function is nonnegative and their sum is one, even
+on the boundary. Thus positive definiteness of every adjusted
+coefficient gives positive definiteness at every point of the prism.
+
+For the ordinary checker the vertex coordinates of the multipliers
+and kernel parameters are integers divided by $\Omega=2^{22}$. The first
+row uses $14,14,14,20,20$ fractional bits for the successive root nets;
+the other rows use $22$. Integers enclose the root rounding by one unit.
+Midpoint de Casteljau subdivision in one spatial direction costs at most
+$26$ further units along a branch, and time subdivision costs at most
+two. Each midpoint average is monotone and incurs less than one unit of
+rounding error. For clarity, if this cumulative bound is $b$, the
+ordinary product routine uses the entrywise debit
+\[
+ E=6+\max_v\left(22+
+ \left\lceil 2b\big(\Omega+\|w_v\|_1+\|k_v\|_\infty\big)/\Omega
+ \right\rceil\right).
+\]
+Here $w_v$ is the integer vector of ten multipliers and $k_v$ the
+integer entry array of its vertex's Gram-kernel correction. The factor
+two is the checker convention for twice the Gram matrix. The ten
+floored multiplier products and one kernel product contribute at most
+$2(10+1)$ units, and the final Bernstein averaging has six floored
+terms.
+
+For the left exterior, start at a strict leaf of the endpoint tree with its three affine vertex rows. When a residual child bisects an edge, give its midpoint the arithmetic mean of those two rows of the parent and copy the other values. This is restriction of the parent's affine field in reference coordinates. At a nonconforming edge either incident endpoint leaf may supply the pointwise proof. Its residual must use that same leaf's restriction, even if the other side gives different values there.
+
+For the residual product in \path{transfer6.py}, put $\Omega=2^{40}$ and index the six space--time vertices by $v$. Write $w_v=\Omega\mu_1(v)$ and $a_v=\operatorname{round}(\Omega\mu_0(v))$. The latter is the same at both time endpoints of a spatial vertex. Let $g_v$ be the packed integer array formed by adding each of the 246 integer Gram transfers to its first slot and subtracting it from its alternate. The routine \path{transfer6.matrices} multiplies the packed array by the negative entry factor, $-2$ on the diagonal and $-1$ off it. Thus each transfer has the physical direction $J_{\rm alt}-J_{\rm first}$ of \eqref{eq:entries}, in twice-Gram units after applying the factor. For an entrywise input net error $b$ in net integer units the base entry debit on twice the Gram matrix is
+\begin{equation}\label{eq:res-debit}
+ E_R=6+42+\max_v\left\lceil
+ \frac{2b}{\Omega}\bigl(\Omega+\|w_v\|_1+\|a_v\|_1+\|g_v\|_\infty\bigr)
+ \right\rceil .
+\end{equation}
+The norm term propagates the input error through the unweighted field, the two families of ten multipliers and the packed Gram field. Each of the $10+10+1$ products is floored after division by $\Omega$, at a cost of at most two entry units after the diagonal factor. The six floored terms of the Bernstein average cost one unit each. The direct right exterior uses the same debit with empty divided-difference columns and $a_v=0$.
+
+In integer multiplier units ($1/\Omega$ per unit), let $r_i$ bound the absolute error of rounding inherited coordinate $i$ at the three vertices of a residual leaf. The checker sets $r_i=1$ if any of those three scaled coordinates is nonintegral and $r_i=0$ otherwise. Let $s_i$ be the maximum magnitude of the rounded divided-difference relation controls in net integer units, with net error $b$. By the \hyperlink{bernstein-product}{Bernstein product rule} above, each product control is a convex average of products of a vertex error and an old relation control. Its entry error before the factor of two is at most $r_i(s_i+b)/\Omega$. The entry debit added to \eqref{eq:res-debit} is therefore
+\[
+ \sum_{i=1}^{10}\left\lceil 2(s_i+b)r_i/\Omega\right\rceil .
+\]
+For these witnesses one checks at each visited leaf, at each of its three vertices $v$ and for every $i$, that $\Omega\mu_{0i}(v)\in\mathbb Z$, using rational midpoint arithmetic. All $2962\cdot3\cdot10=88{,}860$ tests pass. Thus all $r_i=0$, and the binary64 division inside the ceiling in \path{transfer6.py} gives the exact zero here. For a nonzero integer numerator $N$ use $\lfloor(N+\Omega-1)/\Omega\rfloor$ in integer arithmetic.
+In \texttt{transfer6.py} the residual root precision is $21$ fractional
+bits and the vertex multipliers have denominator $2^{40}$. The direct
+right exterior uses $20$ root bits plus $28$ guard bits before its local
+scaling. If there are $2^G$ fine units per coarse unit and $s$ low bits are retained, the checker uses the error $1+\lceil b_{\rm fine}/2^{G-s}\rceil$ in the new units: one unit covers the floor of the rescaled net. The left fixed endpoint uses the same conversion. Its spatial product uses the ordinary ten multipliers and one Gram product with $\Omega=2^{40}$, and three averaging terms, so the constant debit is $22+3$. Its wide-integer branch keeps both limbs and the full common denominator $27\Omega$ through spatial averaging. If it finally shifts the numerator right by $k$ bits, its debit in the shifted units is
+\[
+ 1+\left\lceil
+ \frac{27\cdot2b_{\rm fine}\max_v(\Omega+\|w_v\|_1+\|g_v\|_\infty)}{2^k}
+ \right\rceil .
+\]
+The added unit covers the final entrywise floor.
+
+In common integer units, let $\widetilde G$ be an accepted coefficient
+block of size $m$, with entrywise error at most $E$. Then
+\begin{equation}\label{eq:debit}
+ G\succeq \widetilde G-mEI,\qquad
+ |v^{\mathsf T}(G-\widetilde G)v|\le
+ E(\sum_i|v_i|)^2\le mE|v|^2.\end{equation}
+One may therefore subtract $mEI$ and check positive definiteness over
+the integers. Any subsequent right shift for scaling incurs a further
+debit of $mI$ in its own units. For an integer triangular factor $F$
+suggested by floating-point arithmetic the residual is the debited
+matrix minus $FF^{\mathsf T}$. A positive diagonal exceeding the sum
+of the absolute off-diagonal entries in each row gives positive
+definiteness by $2|v_iv_j|\le v_i^2+v_j^2$. The fallback tests all
+leading principal minors exactly, by Sylvester's criterion. The checker
+guards fixed-width arithmetic and uses integer offsets for any further
+Gram-kernel adjustment. The nine rows have $19{,}163$ prisms altogether.
+
+\subsection{The Cartan fibre and both windows}
+At $S=12$ the left certificate uses $c=1$ in the penalty
+$cH$. Its geometric counterpart is $c|T|^2|\nabla K|^2$ in the normalized metric. The entries at $y=\sqrt2/2,z=0$ belong to $\Q(\sqrt2)$.
+Exact kernel equations and leading principal minors on complements
+give the block nullities $(2,0,1,0,0,1,0,0)$. For the left centre bound write the enlarged polynomial block of
+Lemma~\ref{lem:schur} as $\sum M_{ij}h_0^i z^j$. Choose a square
+integer matrix $U$ and set $B_{ij}=UM_{ij}U^{\mathsf T}$. Row diagonal
+dominance on $d\le\delta$ follows from the finite tests
+\begin{equation}\label{eq:radius-test}
+ (B_{00})_{aa}-\sum_{b\ne a}|(B_{00})_{ab}|
+ >\sum_{i+j>0}\delta^{i+j}\sum_b |(B_{ij})_{ab}|\quad\text{for each }a .
+\end{equation}
+Indeed $|h_0^iz^j|\le\delta^{i+j}$. The inequality at the centre
+forces $U$ to have full rank. The recorded tests give $\delta=2^{-26}$
+for all blocks. This also explains the second-order Schur condition
+independently of the larger sector cover.
+
+\paragraph{The central basis.}
+For reproducibility put $a=\sqrt2$, $b=1+a$. Use the following two vectors in the lift of Section~\ref{sec:jets}. All $w_{ij}$ and every unlisted $u_j^{\rm cert}$ are zero:
+\[
+\begin{array}{c|l}
+(t_1,t_2,t_3,t_4)& (j,u_j^{\rm cert})\\ \hline
+(1,0,b,0)&(1,b/2),\ (2,-2-a),\ (3,-3b/4),\ (6,1+a/2),\ (7,3b/2)\\
+(0,b,0,1)&(1,-b/2),\ (2,-2-a),\ (3,3b/4),\ (12,1+a/2),\ (13,-3b/2)
+\end{array}
+\]
+These are homogeneous algebraic representatives. In either row $|T|^2=6(1+b^2)=24+12\sqrt2$, whereas the geometric normalization at $C$ is $\rho=24$. Rescaling $\tau$ by $\gamma=\sqrt{24/(24+12\sqrt2)}$ and $u$ by $\gamma^2$ would give that norm and multiply $Z$ by $\gamma^2$. The stored basis and skew use the printed rows at their displayed scale.
+
+For each block, form the two rows of $Z$ in this order, discard zero rows, and perform exact Gauss--Jordan elimination from left to right. For each pivot use the first available nonzero row, swap it into the next pivot position and retain its original row index. Use the standard unit columns at the nonpivot coordinates in increasing order as complement, followed by the transposes of the selected \emph{original} rows in pivot order as kernel basis. Denote this square matrix by $U_b$. The pivot minor makes $U_b$ invertible. The finite checks are $G(0)U_{b,\ker}=0$ and positive leading minors of $U_{b,\rm comp}^{\mathsf T}G(0)U_{b,\rm comp}$, which certify the entire nullspace. This fixes the units and orientation of the Schur skew.
+
+\paragraph{The parameter basis.}
+In the normalized matrix units of \eqref{eq:fibre-base}, begin with the 246 Gram columns in transfer order followed by the ten local multiplier columns. Attach to each its unit vector in these ordered parameter coordinates. For each column project the block polynomial by $U_b^{\mathsf T}(\cdot)U_b$. In the transformed basis tag a slot with $k=0,1,2$ according as it has zero, one or two kernel indices. The radial congruence divides that slot by $d^k$. Number slots by block order, and within each block by $j$ then $i$, $i\le j$.
+
+Process the pending columns in order, in two passes $o=1,0$ over $\Q(\sqrt2)$. For each column extract the coefficients of $h_0^i z^j$ with $i+j<k-o$ in a vector indexed by (slot,$i,j$). Within a pass eliminate its entries at previously chosen pivot keys in insertion order, subtracting the same multiples of the full pivot columns and their parameter vectors. If the remainder has a nonzero extracted coefficient, select its lexicographically first nonzero key as pivot and emit the reduced column with $p=o+1$ (keep its pivot coefficient unscaled). Otherwise carry the reduced column to the next pass in its current order. Start a fresh pivot list at each pass. Emit the final survivors with $p=0$. Subtractions and reordering give an invertible $256\times256$ parameter basis; its columns in emission order correspond to the vertex arrays. The order counts are $3,44,209$ for $p=2,1,0$.
+
+In each of the four sectors substitute $d=wt$ as in F(ii). A monomial in a slot of tag $k$ in a column of order $p$ now has radial exponent $i+j+p-k$. Use $p=0$ for the base matrix. Require every negative-power coefficient to vanish exactly in every projected column before interpolation. This extends the normalized matrix polynomial to $t=0$.
+
+\paragraph{Acceptance on a sector rectangle.}
+Let $F_0,F_1,\ldots,F_{256}$ denote the resulting normalized matrix columns, including their radial powers and divisions. For a leaf rectangle and a corner $v$ with integer parameters $n_{vi}$, hold $a_{vi}=n_{vi}/2^{48}$ fixed throughout the rectangle and put $P_v=F_0+\sum_i a_{vi}F_i$. Before restricting to the leaf, retain powers $t^i q^j$ of the root sector variables with $0\le i\le4$, $0\le j\le6$. For an exact entry coefficient $A+B\sqrt2$ use $l=2^{-256}\lfloor2^{256}\sqrt2\rfloor$ and $x=A+Bl$. Round retained $x$ to the nearest multiple $x'$ of $2^{-90}$ (ties to even). For each entry of the column, sum
+\[
+ \sum_{\rm retained}|x-x'|+\sum_{\rm omitted}|x|
+       +2^{-256}\sum_{\rm all}|B| .
+\]
+Round this sum up to a multiple of $2^{-90}$ to obtain $e_{i,ab}$ for column $i$, entry $ab$. Since $0\le t,q\le1$, this bounds the error at every point. Combining the rounded columns with the same fixed corner weights gives $\widetilde P_v$. In normalized matrix-entry units take
+\[
+ E=2^{-80}+\max_{v,a,b}\left(e_{0,ab}+\sum_{i=1}^{256}|a_{vi}|e_{i,ab}\right).
+\]
+The guard $2^{-80}$ is in the units of the matrix \emph{after} the fibre normalization, basis change and radial congruence, before conversion to integers.
+
+For a leaf $[t_0,t_1]\times[q_0,q_1]$, put $u'=(t-t_0)/(t_1-t_0)$ and $v'=(q-q_0)/(q_1-q_0)$. Its four weights are $\beta_{ij}=\lambda_i(u')\lambda_j(v')$ at the corresponding corners, where $\lambda_0(x)=1-x$ and $\lambda_1(x)=x$. Write $\beta_v$ for the weight at corner $v$. Let $C_{ij}$ be the 48 tensor Bernstein controls of $\sum_v\beta_v\widetilde P_v$ in degree $(5,7)$. Accept an order-$m$ block if
+\begin{equation}\label{eq:rad-accept}
+   C_{ij}-mEI_m\succ0\qquad(0\le i\le5,\ 0\le j\le7).
+\end{equation}
+For the integer implementation multiply both $C_{ij}$ and $E$ by the same factor $L=2^{90+48}$ times the common denominator of the local Bernstein transformation. If controls are shifted right by $s$ bits, test the integer matrix $\lfloor LC_{ij}/2^s\rfloor-m(1+\lceil LE/2^s\rceil)I_m$ for positivity; the extra unit pays for the entrywise floor. Any subsequent shift in the positivity routine has its own debit as in \eqref{eq:debit}.
+
+The 48 nonnegative Bernstein weights sum to one, so \eqref{eq:rad-accept} gives a strict lower bound $mEI_m$ for the retained interpolated matrix. Separately, the four weights $\beta_v$ are nonnegative and sum to one, so the full interpolated matrix differs from it by at most $E$ per entry at each point. Inequality~\eqref{eq:debit} gives strict positivity for the full matrix there.
+
+The four left rectangle counts are
+$529,562,135,88$. They prove strictness at $0<d\le1/4096$; at
+$d=0$ the original semidefinite fibre supplies the certificate.
+On the exterior there are $2944$ strict triangles. For each of the
+eleven skipped triangles, all its vertices have
+$d<2011/8388608<1/4096$; convexity of the square and the projective
+map above place the whole triangle inside the sector cover.
+
+For transfer below $12$, the exterior uses $2962$ residual prisms.
+The endpoint multipliers on the eleven central triangles are enclosed in a dyadic box with midpoint $m$ and radii $b_i$. For a numerical description of the finite enclosure, write the
+quadratic base multiplier as $a_{0j}+\sum_{1\le i+l\le2}a_{il,j}h_0^iz^l$
+(here $a_{0j}$ denotes the constant coefficient). For the radial
+corrections let $p_i$ be the radial order and $v_{ij}$ the $j$-th local-multiplier coordinate
+of parameter direction $i$. At a sector vertex $V$, set
+$\gamma_{Vi}=n_{Vi}/2^{48}$ for the stored integer $n_{Vi}$ of F(ii),
+as in the sector acceptance test \eqref{eq:rad-accept}. With sector
+radius $w$, the dyadic box satisfies
+\[
+ |a_{0j}-m_j|+\sum_{1\le i+l\le2}|a_{il,j}|w^{i+l}
+  +\max_V\sum_{p=0}^2 w^p\left|\sum_{i:\,p_i=p}
+                      \gamma_{Vi}v_{ij}\right|\le b_j .
+\]
+This holds in both normalizations, with each side's own box and
+witnesses. In \path{cartan6_local_bounds.json} (left) and \path{cartan6_right_bounds.json} (right), divide the ten integer centres and radii by the common denominator $2^{40}$. Hence the core extreme points are integral in the same units. All absolute values can be bounded with rational endpoints
+in the positive real embedding of $\Q(\sqrt2)$. The
+full core test has $11\cdot20=220$ prisms. On the upper side the
+penalty is $c=2^{-14}$ and the same $x_R$ occurs in the exterior and central tests. The exterior
+has $3457$ strict prisms and twelve skipped triangles in $d<1/1024$.
+The endpoint cover of the half-square $d\le1/1024$ in the chamber has
+$1047,951,121,111$ rectangles in the four sectors.
+
+For the right core, \path{cartan_square_cover} in \path{transfer6.py} starts at the ordered root reference vertices $(1,0,0),(0,1,0),(0,0,1)$. Map the three current vertices to physical $(y_i,z_i)$ by the chart above \eqref{eq:Qcell}, and put $w=1/1024$. Apply these tests in order.
+\begin{enumerate}
+\item Discard the triangle if all three vertices satisfy the same one of $y_i<1/\sqrt2-w$, $y_i>1/\sqrt2+w$, or $z_i>w$.
+\item Otherwise retain it as a leaf if $\max(\max_i y_i-\min_i y_i,\max_i z_i-\min_i z_i)\le w$.
+\item Otherwise bisect the longest physical edge (Euclidean squared length). Break ties by the least index $i=0,1,2$ of the opposite vertex. Put $a=i+1$, $b=i+2$ modulo three. Take the arithmetic midpoint of vertices $a,b$ in \emph{reference barycentrics}. The first child replaces $b$ by the midpoint, the second replaces $a$, and all other slots keep their order. Recurse on both children.
+\end{enumerate}
+The spatial generator returns $1$ for a discard, $0$ for a retained leaf and $[i,L,R]$ for a split. In \path{transfer6_core_R.json} a subtree containing no retained leaf is encoded by \texttt{null}. Each surviving split stores the ordered pair $[L,R]$ with its axis supplied by the spatial generator. The generator discards 44 terminal triangles. The remaining 25 cover the closed half-square in the chamber.
+
+Each retained leaf stores an \texttt{extremes} array. For the first two multiplier coordinates take the signs in order $(-,-),(-,+),(+,-),(+,+)$. For each pair, take coordinates $j=3,\ldots,10$ in order and, within each $j$, take the negative then positive displacement of eight radii from its centre, leaving the other seven coordinates at their centres. The product hull argument gives $25\cdot4\cdot16=1600$ prisms. Each array entry in this file is a positivity-test tag ($1$ for the direct test, $2$ for a Gram correction). For each of the three ordered reference vertices, the key in \texttt{w} is its comma-separated reduced rational coordinates, a semicolon, and the comma-separated ten integer endpoint coordinates of the extreme. The two rows at that key correspond in order to $r=0$ and $r=1$. Each contains ten residual multipliers followed by 246 Gram transfers.
+The residual spans the
+entire closed transfer parameter interval on each side. The right assembly checks that both manifests specify the same vector (by its coefficient hash) and radius. On the left the two programs build the vector from the same stored file: \path{both5.py} (through \texttt{balanced4.select}) and \path{transfer6.py}, which \path{check6.py} calls, both add the corrections of \path{cartan4_balanced.json} to the seed \path{K_x_12_converged.json} by the same function of \path{cartan4.py}. The manifest \path{certificate6_L.json} must name this file, and \path{check6.py} recomputes the endpoint multiplier bounds from it before comparing them with the stored bounds.
+
+\subsection{Replaying the certificate}
+The certificate package is version 1.0 of the author's source archive
+(\href{https://doi.org/10.5281/zenodo.24704388}{doi:10.5281/zenodo.24704388}).
+Its \texttt{anc} directory is distributed with the
+\href{https://github.com/yy5652-hash/chern-conjecture-dimension-four}{project repository}.
+The earlier full manuscript \cite{Yu4} uses the same ancillary files. Work in a writable copy of
+that directory. The recorded environment uses Python 3.12.15, NumPy
+2.5.5, python-flint 0.9.0, SymPy 1.14.0 and a C++17 compiler for
+the gap check. With that interpreter active the following POSIX shell
+commands verify the supplied inputs and run the tests.
+\begin{verbatim}
+set -e
+unset PYTHONOPTIMIZE
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 RAYON_NUM_THREADS=1
+shasum -a 256 -c SHA256SUMS
+(cd gap && c++ -std=c++17 -O3 check_gap.cpp -o check-gap \
+  && ./check-gap 3 8 4 4)
+(cd gap && python3 -B check_gap.py)
+(cd low && sh run_all.sh "$(command -v python3)")
+cd high
+shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c SHA256SUMS.archive
+tar -xzf high-data.tar.gz
+shasum -a 256 -c SHA256SUMS.data
+for m in certificate certificate3_L certificate4_L \
+  certificate5_L certificate5_R certificate4_R \
+  certificate2 certificate3_R15 certificate3_H
+do
+  python3 -B -u check_exact.py --manifest "$m.json"
+done
+python3 -B balanced4.py fiber
+python3 -B balanced4.py schur
+python3 -B balanced4.py radius
+python3 -B audit4.py
+python3 -B both5.py
+python3 -B audit6.py
+python3 -B check6.py --previously-verified-endpoint
+python3 -B check_right6.py
+\end{verbatim}
+Every program named here is in version~1.0 of the archive; no other file is needed. The checksum and extraction commands prepare the inputs. The first command in \path{gap} confirms F(0a) with the counts of Section~\ref{app:gapboxes}; the second is the dimension-independent remark there. The command in \path{low} confirms F(0b) with the counts of Section~\ref{app:low-witness}.
+
+The flag \texttt{--previously-verified-endpoint} of \path{check6.py} only avoids running two endpoint checks a second time. Without the flag, \path{check6.py} first replays the Cartan fibre (the same function that \texttt{balanced4.py fiber} runs) and the endpoint exterior and four sectors (the same function that \path{both5.py} runs). Both commands appear earlier in the list and must succeed, so the flag skips no assertion of F(ii) or F(iii). With or without the flag, \path{check6.py} recomputes the boxes of endpoint multipliers from the endpoint data, compares them with the stored bounds, and then tests every left residual prism.
+
+The integrality flags $r_i$ for the inherited endpoint multipliers (defined in Appendix~\ref{app:cert} beside \eqref{eq:res-debit}) are computed inside the residual test of \path{transfer6.py} from the stored rational witnesses; they are not read from a file. The ordered right core tree is regenerated by \path{cartan_square_cover} in the same program, which is called by \path{check_right6.py}. During the preparation of this paper two short stand-alone scripts, which recompute the same flags and compare the regenerated right core tree and its vertex keys with the archive, were run as additional cross-checks; they reproduced the counts above ($2962$ residual leaves with all $r_i=0$ on the exterior; $44$ discarded and $25$ retained right core triangles, $1600$ prisms). They are not part of version~1.0, are not needed for the replay, and are available from the author.
+
+For F(i) the nine \path{check_exact.py} invocations check the ordinary covers in table order. For F(ii), the three \path{balanced4.py} commands check the left fibre, the central Schur minors and the explicit inner radius. The left endpoint exterior and four sectors are tested by \path{both5.py}, which additionally certifies a gradient-$f_3$ penalty unused here. The arithmetic and hole checks in \path{audit4.py} support the left endpoint calculation.
+
+For F(iii), \path{audit6.py} checks the extended prism product on test inputs. The left command \path{check6.py} checks the endpoint box, exterior and core residuals. The complete right command \path{check_right6.py} checks the direct exterior, the right central and sector assertions of F(ii), the right box and core residual for F(iii), and the assembly of the two domains. It also runs a signed-slope check. The input formula generator and the Python, NumPy and FLINT arithmetic used by these programs are part of the computational proof. \LEANSTATUS{}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Cartan} \'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.\ Z.\ \textbf{45} (1939), 335--367, doi:10.1007/BF01580289.
+
+\bibitem{Cartan1940} \'E.~Cartan, \emph{Sur des familles d'hypersurfaces isoparam\'etriques des espaces sph\'eriques \`a 5 et \`a 9 dimensions}, Rev.\ Univ.\ Tucum\'an Ser.~A \textbf{1} (1940), 5--22.
+
+\bibitem{CR} T.~E.~Cecil and P.~J.~Ryan, \emph{On the work of Cartan and M\"unzner on isoparametric hypersurfaces}, Axioms \textbf{14} (2025), no.~1, 56, \href{https://doi.org/10.3390/axioms14010056}{doi:10.3390/axioms14010056}.
+
+\bibitem{Chen26} R.~Chen, \emph{An improved second pinching theorem for minimal hypersurfaces with constant scalar curvature in spheres}, \href{https://arxiv.org/abs/2609.17586}{arXiv:2609.17586v1} (10 September 2026).
+
+\bibitem{CLWY} Q.-M.~Cheng, F.~Li, G.~Wei and J.~Yin, \emph{An improved result on Chern conjecture}, \href{https://arxiv.org/abs/2610.05276}{arXiv:2610.05276v2} (18 October 2026); version~1 (4 October 2026) by Q.-M.~Cheng, F.~Li and G.~Wei.
+
+\bibitem{CdCK} S.~S.~Chern, M.~do~Carmo and S.~Kobayashi, \emph{Minimal submanifolds of a sphere with second fundamental form of constant length}, in: Functional Analysis and Related Fields, Springer, 1970, pp.~59--75, doi:10.1007/978-3-642-48272-4\_2.
+
+\bibitem{DGW} Q.~T.~Deng, H.~L.~Gu and Q.~Y.~Wei, \emph{Closed Willmore minimal hypersurfaces with constant scalar curvature in $\mathbb S^5(1)$ are isoparametric}, Adv.\ Math.\ \textbf{314} (2017), 278--305, doi:10.1016/j.aim.2017.05.002.
+
+\bibitem{DK} Q.~Deng and Y.~Kou, \emph{Closed minimal hypersurfaces in $\mathbb S^5(1)$ with constant scalar and Gauss--Kronecker curvatures}, arXiv:2607.06588v2 (9 July 2026).
+
+\bibitem{DX} Q.~Ding and Y.~L.~Xin, \emph{On Chern's problem for rigidity of minimal hypersurfaces in the spheres}, Adv.\ Math.\ \textbf{227} (2011), 131--145, doi:10.1016/j.aim.2011.01.018; \href{https://arxiv.org/abs/1012.1073}{arXiv:1012.1073}.
+
+\bibitem{GLLY} J.~Ge, T.~Liu, K.~Luo and W.~Yan, \emph{Rigidity of closed minimal hypersurfaces in $\mathbb S^5$}, arXiv:2606.29246v1 (28 June 2026).
+
+\bibitem{HXZ} C.~He, H.~Xu and E.~Zhao, \emph{Classification of closed minimal hypersurfaces with constant scalar curvature in $\mathbb S^5$}, arXiv:2603.01181v1 (1 March 2026).
+
+\bibitem{Lawson} H.~B.~Lawson, \emph{Local rigidity theorems for minimal hypersurfaces}, Ann.\ of Math.\ (2) \textbf{89} (1969), 187--197, doi:10.2307/1970816.
+
+\bibitem{LXX} L.~Lei, H.~Xu and Z.~Xu, \emph{On Chern's conjecture for minimal hypersurfaces in spheres}, preprint, \href{https://arxiv.org/abs/1712.01175}{arXiv:1712.01175v1} (2017).
+
+\bibitem{LXXZ} J.~Li, H.~Xu, Z.~Xu and E.~Zhao, \emph{On Chern conjecture for complete minimal hypersurfaces with constant scalar curvature in spheres}, arXiv:2611.40480v1 (30 November 2026).
+
+\bibitem{Muenzner1} H.~F.~M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren, I}, Math.\ Ann.\ \textbf{251} (1980), 57--71, doi:10.1007/BF01420281.
+
+\bibitem{PT1} C.~K.~Peng and C.~L.~Terng, \emph{Minimal hypersurfaces of spheres with constant scalar curvature}, in: E.~Bombieri (ed.), Seminar on Minimal Submanifolds, Ann.\ of Math.\ Stud.\ \textbf{103}, Princeton Univ.\ Press, 1983, pp.~177--198.
+
+\bibitem{PT2} C.~K.~Peng and C.~L.~Terng, \emph{The scalar curvature of minimal hypersurfaces in spheres}, Math.\ Ann.\ \textbf{266} (1983), no.~1, 105--113, doi:10.1007/BF01458707.
+
+\bibitem{Simons} J.~Simons, \emph{Minimal varieties in Riemannian manifolds}, Ann.\ of Math.\ (2) \textbf{88} (1968), 62--105, doi:10.2307/1970556.
+
+\bibitem{Takagi} R.~Takagi, \emph{A class of hypersurfaces with constant principal curvatures in a sphere}, J.\ Differential Geom.\ \textbf{11} (1976), no.~2, 225--233, doi:10.4310/jdg/1214433420.
+
+\bibitem{TY} Z.~Tang and W.~Yan, \emph{On the Chern conjecture for isoparametric hypersurfaces}, Sci.\ China Math.\ \textbf{66} (2023), no.~1, 143--162, doi:10.1007/s11425-022-1967-4.
+
+\bibitem{YC98} H.~C.~Yang and Q.-M.~Cheng, \emph{Chern's conjecture on minimal hypersurfaces}, Math.\ Z.\ \textbf{227} (1998), 377--390, doi:10.1007/PL00004382.
+
+\bibitem{Yu1} Y.~Yu, \emph{On closed minimal hypersurfaces of the five-sphere with constant scalar curvature}, Zenodo, 2026, doi:10.5281/zenodo.24664546. Theorem and equation numbers refer to this version.
+
+\bibitem{Yu4} Y.~Yu, \emph{Chern's conjecture is true in dimension four: every closed minimal hypersurface of $\mathbb S^5$ with constant $S$ is isoparametric}, full manuscript and certificate archive, version~1.0, Zenodo (1 December 2026), \href{https://doi.org/10.5281/zenodo.24704388}{doi:10.5281/zenodo.24704388}.
+
+\bibitem{YuGap} Y.~Yu, \emph{A dimension-independent gap $S>8n/5$ for complete minimal hypersurfaces of the sphere with constant scalar curvature}, technical note YY-2026-59, Zenodo (30 November 2026), \href{https://doi.org/10.5281/zenodo.24691710}{doi:10.5281/zenodo.24691710}; the argument, with corrections, is contained in Y.~Yu, \emph{A dimension-independent gap $S>200n/123$ for complete minimal hypersurfaces of the sphere with constant scalar curvature}, Zenodo (30 November 2026), \href{https://doi.org/10.5281/zenodo.24698499}{doi:10.5281/zenodo.24698499}.
+
+\bibitem{Zhang} J.~Zhang, \emph{A proof of the second pinching theorem in dimension four}, Hexagon preprint hexagon:2610.00381v1 (20 October 2026), \url{https://hexagonmath.org/2610.00381v1}.
+\end{thebibliography}
 \end{document}
